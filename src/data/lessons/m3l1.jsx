@@ -5,6 +5,7 @@
  * "Name it" (visuals), the SQL sandbox in "Practice", cheat sheet + interview
  * in Reference. All labs are simulations, not real SAP Datasphere.
  */
+import { G } from '../../components/Glossary.jsx'
 import SqlSandbox from '../../components/SqlSandbox.jsx'
 import { Callout, Section, Mermaid, ClickPath, CompareTable, Code, DsShell } from '../../components/Primitives.jsx'
 
@@ -35,9 +36,9 @@ const visuals = (
     </Section>
     <Section title="How it works under the hood — pushdown">
       <p className="mb-3 text-sm text-slate-300">
-        A [[Graphical View]] or [[SQL View]] is <b>not sent to the database as-is</b>. The engine compiles it and pushes as much
+        A <G>Graphical View</G> or <G>SQL View</G> is <b>not sent to the database as-is</b>. The engine compiles it and pushes as much
         work down as the source can execute (SQL views via the native engine; graphical views via the federation/pushdown
-        layer). A [[Transformation Flow]], by contrast, executes steps in Datasphere/HANA and <b>writes a persisted table</b>.
+        layer). A <G>Transformation Flow</G>, by contrast, executes steps in Datasphere/HANA and <b>writes a persisted table</b>.
         So the real question is never "which syntax is prettier" — it is <em>where does the work run, and does the
         result need to exist on its own?</em>
       </p>
@@ -100,8 +101,8 @@ style P fill:#EAFBF3,stroke:#3DD68C`}
       />
     </Section>
     <Callout kind="note" title="Naming that trips people up">
-      "SQL View" in [[SAP Datasphere]] is not a HANA SQLScript calculation view.
-      Datasphere SQL Views compile to the platform's execution; [[HDI]]/SQLScript lives in the [[HANA Cloud]] layer (Lesson 3.7).
+      "SQL View" in <G>SAP Datasphere</G> is not a HANA SQLScript calculation view.
+      Datasphere SQL Views compile to the platform's execution; <G>HDI</G>/SQLScript lives in the <G>HANA Cloud</G> layer (Lesson 3.7).
       Same words, different floors of the building.
     </Callout>
   </>

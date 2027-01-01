@@ -5,6 +5,7 @@
  * "Name it" (visuals), the SQL sandbox in "Practice", cheat sheet + interview
  * in Reference. All labs are simulations, not real SAP Datasphere.
  */
+import { G } from '../../components/Glossary.jsx'
 import SqlSandbox from '../../components/SqlSandbox.jsx'
 import { Callout, Section, Mermaid, CompareTable, Code } from '../../components/Primitives.jsx'
 
@@ -28,8 +29,8 @@ const visuals = (
   <>
     <Section title="Why semantic types matter">
       <p className="mb-3 text-sm text-slate-300">
-        A [[Relational Dataset]] knows a column is <code>DECIMAL(15,2)</code>. A semantic layer knows it is <b>Net Revenue in
-        EUR</b> with a currency field ([[WAERK]]) that lets it be converted. The type is what turns "numbers" into
+        A <G>Relational Dataset</G> knows a column is <code>DECIMAL(15,2)</code>. A semantic layer knows it is <b>Net Revenue in
+        EUR</b> with a currency field (<G>WAERK</G>) that lets it be converted. The type is what turns "numbers" into
         "answers": aggregation behaviour, currency conversion, hierarchy roll-ups and unit conversion all hang off the
         declared type.
       </p>
@@ -78,7 +79,7 @@ style T fill:#FFF6DE,stroke:#F0AB00`}
       />
     </Section>
     <Callout kind="note" title="Currency conversion in one paragraph">
-      Mark the value column as a <b>Currency</b> semantic type and point it at the document currency field ([[WAERK]]). The
+      Mark the value column as a <b>Currency</b> semantic type and point it at the document currency field (<G>WAERK</G>). The
       platform then converts on the fly to the consumer's reporting currency using maintained exchange rates. Store once
       (in document currency), report in any currency — and never SUM raw SEK and raw EUR together, which is exactly what
       untyped columns let you do.

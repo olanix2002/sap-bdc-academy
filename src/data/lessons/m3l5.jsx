@@ -7,6 +7,7 @@
  */
 import { useState } from 'react'
 import { Check, X, RotateCcw } from 'lucide-react'
+import { G } from '../../components/Glossary.jsx'
 import { Callout, Section, Mermaid, CompareTable, Code } from '../../components/Primitives.jsx'
 
 const glossary = [
@@ -124,19 +125,19 @@ style A1 fill:#3f1d1d,stroke:#FF6B6B,color:#f8fafc`}
     </Section>
     <Section title="What a chain coordinates">
       <p className="mb-3 text-sm text-slate-300">
-        Remote Table replications, [[Data Flow]]s, [[Transformation Flow]]s and view persists each run fine alone. The
-        [[Task Chain]] is what makes them a <b>pipeline with a contract</b>: run in order, stop on failure, retry the
+        Remote Table replications, <G>Data Flow</G>s, <G>Transformation Flow</G>s and view persists each run fine alone. The
+        <G>Task Chain</G> is what makes them a <b>pipeline with a contract</b>: run in order, stop on failure, retry the
         failed step (not the whole night), and alert a human when retries are exhausted — instead of a queue of
         independent jobs and a phone call at 07:00.
       </p>
     </Section>
     <Callout kind="tip" title="Design rule">
-      Chain the <b>[[Dependency]]</b>, not the <b>clock</b>. Steps that do not depend on each other should not be serialized
-      "because the chain is sequential anyway" — [[Parallel Branch]]es inside one chain are how you keep a long night short.
+      Chain the <b><G>Dependency</G></b>, not the <b>clock</b>. Steps that do not depend on each other should not be serialized
+      "because the chain is sequential anyway" — <G>Parallel Branch</G>es inside one chain are how you keep a long night short.
     </Callout>
     <Callout kind="note" title="Retry vs. alert — the two knobs">
-      <b>[[Retry]]</b> covers transient faults (source briefly unreachable, network blip): retry the failed step a few times
-      with a delay. <b>[[Alert]]</b> covers real faults (source table locked, permission revoked, data quality gate failed):
+      <b><G>Retry</G></b> covers transient faults (source briefly unreachable, network blip): retry the failed step a few times
+      with a delay. <b><G>Alert</G></b> covers real faults (source table locked, permission revoked, data quality gate failed):
       a human must decide. Retrying a non-transient failure 50 times is just a slower phone call.
     </Callout>
   </>

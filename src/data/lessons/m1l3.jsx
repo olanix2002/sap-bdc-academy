@@ -98,7 +98,7 @@ A4 --> M`}
       <ul className="mt-2 space-y-1.5">
         <li><b className="mono text-brand">DHCDCMON</b> — CDC monitor on the ABAP source system (log-based where supported, trigger-based CDC for ABAP CDS views). Check capture state and, for log-based CDC, source log retention.</li>
         <li><b className="mono text-brand">DHRDBMON</b> — RDB delta buffer monitor on the ABAP source system; it monitors the buffer, not non-SAP source databases.</li>
-        <li><b className="mono text-brand">ODQMON</b> — Operational Delta Queue monitor on S/4HANA for ODQ-based extractor paths only; <b>not</b> the default first check for a [[Replication Flow]].</li>
+        <li><b className="mono text-brand">ODQMON</b> — Operational Delta Queue monitor on S/4HANA for ODQ-based extractor paths only; <b>not</b> the default first check for a Replication Flow.</li>
         <li><b className="mono text-brand">LTRC</b> — runtime / delta trace. Use it to confirm which extraction method and delta mode are actually being used, versus which one you configured.</li>
       </ul>
       <p className="mt-2 text-slate-400">Rule of thumb: <b>start with the Replication Flow run/monitor</b>, then check ABAP-source capture (DHCDCMON / DHRDBMON); use ODQMON only on an ODQ-based extractor path. (Unverified against current SAP docs.)</p>

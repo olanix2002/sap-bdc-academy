@@ -5,6 +5,7 @@
  * "Name it" (visuals), the placement check in "Practice", cheat sheet +
  * interview in Reference.
  */
+import { G } from '../../components/Glossary.jsx'
 import { Callout, Section, Mermaid, CompareTable, Code } from '../../components/Primitives.jsx'
 
 const glossary = [
@@ -24,7 +25,7 @@ const visuals = (
   <>
     <Section title="The airport — the metaphor that carries the whole architecture">
       <p className="mb-3 text-sm text-slate-300">
-        Think of <b>[[BDC]]</b> as an airport authority that sits above three terminals. <b>Foundation Services</b> is the
+        Think of <b><G>BDC</G></b> as an airport authority that sits above three terminals. <b>Foundation Services</b> is the
         shared infrastructure: runways, fuel, customs, security — the things no terminal builds twice. <b>Data Products</b>{' '}
         are the cargo manifests: standardised, governed, tracked shipments that any terminal can pick up without
         renegotiating. <b>Insight Apps</b> are the passenger services: ready-made, built on top of the cargo, sold to

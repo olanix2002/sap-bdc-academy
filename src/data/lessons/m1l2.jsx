@@ -129,13 +129,14 @@ SELECT MATNR, MATKL, MTART
 FROM MARA
 WHERE MANDT = '300'
  AND LVORM <> 'X'; -- exclude flagged-for-deletion materials`}
-    hint="Run Q1 first and count rows (11). Then run Q2 (10 rows, satellite + deletion-flagged excluded). The difference is exactly what a Data Access Control would enforce automatically."
+    hint="Run Q1 first and count rows (11). Then run Q2 (9 rows, satellite + deletion-flagged excluded). The difference is exactly what a Data Access Control would enforce automatically."
     check={(sql, res) => {
       if (!res) return { ok: false, message: 'Run a query first.' }
       const filtered = /mandt\s*=\s*'?300/i.test(sql)
-      if (filtered && res.rows.length === 10) return { ok: true, message: 'Correct: MANDT 300 and LVORM excluded — 10 governed rows instead of 11 raw. That filter is what a space boundary + access control enforce for you.' }
+      const noDelete = /lvorm\s*(?:<>|!=|IS\s+NULL|NOT\s*=)/i.test(sql)
+      if (filtered && noDelete && res.rows.length === 9) return { ok: true, message: 'Correct: MANDT 300 and LVORM excluded — 9 governed rows instead of 11 raw. That filter is what a space boundary + access control enforce for you.' }
       if (!filtered) return { ok: false, message: 'You are still reading the raw catalog. Add WHERE MANDT = \'300\'.' }
-      return { ok: false, message: 'Close — also exclude deletion-flagged rows (LVORM = \'X\').' }
+      return { ok: false, message: 'Close — also exclude deletion-flagged rows (LVORM <> \'X\').' }
     }}
     tables={['MARA', 'KNA1']}
   />
@@ -322,8 +323,8 @@ export default {
     complaint: 'ClearSpring\'s ops team exported the material master for a report and the file contains rows belonging to a satellite site (MANDT 800) plus materials flagged for deletion. The data owner asks: "how should a governed model have filtered this?"',
     data: 'MARA and KNA1 are seeded sample tables where MANDT 300 is the production space and MANDT 800 a satellite; LVORM = \'X\' marks deletion-flagged materials. This sandbox is a simulation, not real SAP Datasphere.',
     task: 'Q1: run the unfiltered SELECT * and count the rows it leaks. Q2: write the governed query — filter MANDT = \'300\' and exclude LVORM = \'X\' — and compare.',
-    hint: 'Run Q1 first and count rows (11). Then run Q2 (10 rows, satellite + deletion-flagged excluded). The difference is exactly what a Data Access Control would enforce automatically.',
-    answer: 'The governed query returns 10 rows instead of 11 raw: MANDT 300 and LVORM excluded. That filter is what a space boundary plus a Data Access Control enforce for you. The sandbox checks for the MANDT filter and the row count.',
+    hint: 'Run Q1 first and count rows (11). Then run Q2 (9 rows, satellite + deletion-flagged excluded). The difference is exactly what a Data Access Control would enforce automatically.',
+    answer: 'The governed query returns 9 rows instead of 11 raw: MANDT 300 and LVORM excluded. That filter is what a space boundary plus a Data Access Control enforce for you. The sandbox checks for the MANDT filter, the LVORM exclusion and the row count.',
     impact: 'An unfiltered read leaks other domains\' data and junk rows into every downstream report. Space membership stops cross-space visibility; access control stops row-level leaks — both gates, not one.',
     lab
   },

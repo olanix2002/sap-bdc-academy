@@ -8,6 +8,7 @@
 import { useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { Callout, Section, Mermaid, CompareTable, Code } from '../../components/Primitives.jsx'
+import { G } from '../../components/Glossary.jsx'
 import { KNA1 } from '../../lib/samples.js'
 
 const glossary = [
@@ -145,9 +146,9 @@ style R fill:#FFF6DE,stroke:#F0AB00`}
       />
     </Section>
     <Callout kind="gotcha" title="The two mistakes">
-      <b>1.</b> Building a hierarchy and then aggregating on the leaf — the whole point is [[Roll-up]]; leaf-level grouping
+      <b>1.</b> Building a hierarchy and then aggregating on the leaf — the whole point is <G>Roll-up</G>; leaf-level grouping
       throws the hierarchy away. <b>2.</b> Hand-rolling fuzzy matching in SQL (LIKE, soundex hacks) when a lookup
-      service exists — brittle, slow, and it silently drops the unmatched instead of routing them to a [[Review Queue]].
+      service exists — brittle, slow, and it silently drops the unmatched instead of routing them to a <G>Review Queue</G>.
     </Callout>
   </>
 )

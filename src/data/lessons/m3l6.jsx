@@ -6,6 +6,7 @@
  * in Reference. All labs are simulations, not real SAP Datasphere.
  */
 import SqlSandbox from '../../components/SqlSandbox.jsx'
+import { G } from '../../components/Glossary.jsx'
 import { Callout, Section, Mermaid, ClickPath, CompareTable, Code } from '../../components/Primitives.jsx'
 
 const glossary = [
@@ -72,7 +73,7 @@ style CM fill:#FFF6DE,stroke:#F0AB00`}
       />
     </Section>
     <Callout kind="deprecation" title="Why this replaced Business Builder">
-      <b>[[Business Builder]] is deprecated.</b> Its job — turning models into multi-dimensional, SAC-ready consumption
+      <b><G>Business Builder</G> is deprecated.</b> Its job — turning models into multi-dimensional, SAC-ready consumption
       objects — moved into the modern modelling stack, with Analytic Models as the consumption surface. Any tutorial or
       internal doc telling you to "use Business Builder for analytics" is out of date; say so plainly.
     </Callout>

@@ -203,7 +203,7 @@ function NameStep({ data, visuals }) {
         </div>
       )}
       {data.alasqlNote && (
-        <div className="callout-gotcha"><b className="text-bad">Simulation boundary.</b> <p className="mt-1 text-sm">{data.alasqlNote}</p></div>
+        <div className="callout-gotcha"><b className="text-bad">Simulation boundary.</b> <p className="mt-1 text-sm"><RichText text={data.alasqlNote} /></p></div>
       )}
       {visuals && <div className="space-y-5">{visuals}</div>}
     </section>

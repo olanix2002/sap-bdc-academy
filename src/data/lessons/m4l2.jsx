@@ -5,6 +5,7 @@
  * "Name it" (visuals), the divergence scenario in "Practice", cheat sheet +
  * interview in Reference.
  */
+import { G } from '../../components/Glossary.jsx'
 import { Callout, Section, Mermaid, CompareTable, Code } from '../../components/Primitives.jsx'
 
 const glossary = [
@@ -25,9 +26,9 @@ const visuals = (
   <>
     <Section title="Workshop shelf vs. shared vault">
       <p className="mb-3 text-sm text-slate-300">
-        Same sales data, two homes with different jobs. The <b>[[Object Store]]</b> is the workshop shelf: HANA-backed,
-        inside governed [[SAP Datasphere]] spaces, where modelling, [[DAC]] and exposure happen. The <b>[[Foundation Layer]]</b>{' '}
-        is the shared vault: open [[Delta Lake]] / [[Parquet]] columnar storage managed by [[BDC]], where published
+        Same sales data, two homes with different jobs. The <b><G>Object Store</G></b> is the workshop shelf: HANA-backed,
+        inside governed <G>SAP Datasphere</G> spaces, where modelling, <G>DAC</G> and exposure happen. The <b><G>Foundation Layer</G></b>{' '}
+        is the shared vault: open <G>Delta Lake</G> / <G>Parquet</G> columnar storage managed by <G>BDC</G>, where published
         products live for Spark-scale scans and sharing. Format follows workload — governed semantic queries versus open
         analytical scans.
       </p>

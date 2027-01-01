@@ -145,20 +145,20 @@ export default {
     scenario: 'ClearSpring now wants a cleansed retailer master that combines S/4HANA order data with a non-SAP SQL Server retailer list, refreshed daily, plus a separate need to keep the high-change order table current near-real-time.',
     questions: [
       { id: 'q1', q: 'First, what must ClearSpring decide before naming objects?', options: [
-        { id: 'a', label: 'Leave each dataset at the source or copy it', correct: true },
-        { id: 'b', label: 'Which Data Flow to schedule', correct: false },
-        { id: 'c', label: 'Whether Business Builder is deprecated', correct: false }
-      ], why: 'Source-vs-copy is the first level. Object choice and delta mechanism come after.' },
+        { id: 'a', label: 'Leave each dataset at the source or copy it' },
+        { id: 'b', label: 'Which Data Flow to schedule' },
+        { id: 'c', label: 'Whether Business Builder is deprecated' }
+      ], correct: 'a', why: 'Source-vs-copy is the first level. Object choice and delta mechanism come after.' },
       { id: 'q2', q: 'Which pair keeps the levels straight for the two needs?', options: [
-        { id: 'a', label: 'Replication Flow for S/4 order freshness (CDC); Data Flow after it for the cross-source cleansed master', correct: true },
-        { id: 'b', label: 'One Data Flow with hand-rolled CDC for both', correct: false },
-        { id: 'c', label: 'A virtual remote table for the high-change order table', correct: false }
-      ], why: '[[Replication Flow]] syncs (successor for [[CDC]]); [[Data Flow]] transforms across sources. They are separate objects used in sequence.' },
+        { id: 'a', label: 'Replication Flow for S/4 order freshness (CDC); Data Flow after it for the cross-source cleansed master' },
+        { id: 'b', label: 'One Data Flow with hand-rolled CDC for both' },
+        { id: 'c', label: 'A virtual remote table for the high-change order table' }
+      ], correct: 'a', why: '[[Replication Flow]] syncs (successor for [[CDC]]); [[Data Flow]] transforms across sources. They are separate objects used in sequence.' },
       { id: 'q3', q: 'What determines whether the S/4 replica can use CDC deltas?', options: [
-        { id: 'a', label: 'The source\'s delta capability (e.g. CDC or an ODQ extractor), not the object name alone', correct: true },
-        { id: 'b', label: 'Naming the object "Replication Flow"', correct: false },
-        { id: 'c', label: 'The number of rows in the table', correct: false }
-      ], why: 'Delta depends on source support: [[CDC]] (log-based or [[Trigger-based CDC]] for ABAP CDS views), [[ODQ]] extractor paths, or [[SLT]]. [[DHCDCMON]] and [[DHRDBMON]] are ABAP-source monitors.' }
+        { id: 'a', label: 'The source\'s delta capability (e.g. CDC or an ODQ extractor), not the object name alone' },
+        { id: 'b', label: 'Naming the object "Replication Flow"' },
+        { id: 'c', label: 'The number of rows in the table' }
+      ], correct: 'a', why: 'Delta depends on source support: [[CDC]] (log-based or [[Trigger-based CDC]] for ABAP CDS views), [[ODQ]] extractor paths, or [[SLT]]. [[DHCDCMON]] and [[DHRDBMON]] are ABAP-source monitors.' }
     ],
     modelAnswer: 'Decide source-vs-copy per dataset first. Keep the high-change S/4 orders in a replica fed by a Replication Flow with source-supported CDC, then run a Data Flow to join and cleanse with the SQL Server retailer list (SQL Server remote table via DP Agent; on-premise Replication/Data flows via Cloud Connector). Verify delta support before promising CDC.',
     rubric: [

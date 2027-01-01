@@ -8,6 +8,7 @@
  */
 import { useState, useMemo } from 'react'
 import { ShieldCheck, ShieldOff } from 'lucide-react'
+import { G } from '../../components/Glossary.jsx'
 import { Callout, Section, Mermaid, ClickPath, CompareTable, Code, DsShell } from '../../components/Primitives.jsx'
 import { VBAK, KNA1 } from '../../lib/samples.js'
 
@@ -147,8 +148,8 @@ const visuals = (
   <>
     <Section title="Why permission entities instead of WHERE clauses">
       <p className="mb-3 text-sm text-slate-300">
-        A [[Permission Entity]] keeps the <em>who-sees-what</em> data out of the model logic. Security updates become row
-        inserts in a table an admin maintains — not code changes to every view. One [[Data Access Control]] definition,
+        A <G>Permission Entity</G> keeps the <em>who-sees-what</em> data out of the model logic. Security updates become row
+        inserts in a table an admin maintains — not code changes to every view. One <G>Data Access Control</G> definition,
         attached to the exposed object, applies to every consumer consistently.
       </p>
     </Section>

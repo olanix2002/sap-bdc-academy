@@ -75,12 +75,17 @@ export function PlainText({ text }) {
   return <>{stripMarkers(text)}</>
 }
 
+/** Render safe inline markup (<b>, <em>, <i>, <strong>, <br>) in rich-text strings. */
+function inlineHtml(s) {
+  return s.replace(/<(?!\/?(?:b|strong|em|i|br)\b)/g, '&lt;')
+}
+
 /** Callable from rich text strings that use [[Term]] markers. */
 export function RichText({ text, plain = false }) {
   const parts = String(text || '').split(/(\[\[[^\]]+\]\])/g)
   return <>{parts.map((p, i) => p.startsWith('[[') && p.endsWith(']]')
     ? (plain ? <b key={i} className="text-slate-100">{p.slice(2, -2)}</b> : <G key={i} term={p.slice(2, -2)} />)
-    : <span key={i}>{p}</span>)}</>
+    : <span key={i} dangerouslySetInnerHTML={{ __html: inlineHtml(p) }} />)}</>
 }
 
 function GlossaryList({ terms }) {

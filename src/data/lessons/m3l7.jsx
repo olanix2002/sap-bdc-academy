@@ -5,6 +5,7 @@
  * "Name it" (visuals), the placement exercise in "Practice", cheat sheet +
  * interview in Reference.
  */
+import { G } from '../../components/Glossary.jsx'
 import { Callout, Section, Mermaid, ClickPath, CompareTable, Code } from '../../components/Primitives.jsx'
 
 const glossary = [
@@ -29,15 +30,15 @@ const visuals = (
   <>
     <Section title="How the two layers interoperate">
       <p className="mb-3 text-sm text-slate-300">
-        [[SAP Datasphere]] does not hide [[HANA Cloud]] — it composes with it. <b>[[Open SQL Schema]]</b> and <b>[[HDI Connectivity]]</b>
-        (Lesson 2.5) let Datasphere objects reference HANA Cloud artefacts and external sources in-database; the [[HDI]]
-        container hosts [[SQLScript calculation view]] logic where that is the better engine; and Datasphere keeps the
+        <G>SAP Datasphere</G> does not hide <G>HANA Cloud</G> — it composes with it. <b><G>Open SQL Schema</G></b> and <b><G>HDI Connectivity</G></b>
+        (Lesson 2.5) let Datasphere objects reference HANA Cloud artefacts and external sources in-database; the <G>HDI</G>
+        container hosts <G>SQLScript calculation view</G> logic where that is the better engine; and Datasphere keeps the
         governance, spaces and consumption layer on top. Mixed modeling is choosing per-artefact, not per-project.
       </p>
     </Section>
     <Section title="Business Content — import, adapt, stay updatable">
       <p className="mb-3 text-sm text-slate-300">
-        SAP delivers [[Business Content]] (models, analytics content) so you start from a working baseline instead of a
+        SAP delivers <G>Business Content</G> (models, analytics content) so you start from a working baseline instead of a
         blank space. The discipline that keeps it updatable: <b>copy delivered objects into your own namespace before
         changing them</b>, reference them by association rather than editing them, and treat SAP updates as upgrades you
         accept — not conflicts you resolve by hand, every time.
@@ -93,16 +94,16 @@ style BC fill:#FFF6DE,stroke:#F0AB00`}
       />
     </Section>
     <Callout kind="note" title="Terminology to keep exact">
-      <b>[[HDI]]</b> = HANA Deployment Infrastructure (the container system in [[HANA Cloud]]). <b>[[Open SQL Schema]]</b> = the
-      SQL-accessible exposure pattern. <b>[[Business Content]]</b> = SAP-delivered, SAP-maintained content. Mixed modeling
+      <b><G>HDI</G></b> = HANA Deployment Infrastructure (the container system in <G>HANA Cloud</G>). <b><G>Open SQL Schema</G></b> = the
+      SQL-accessible exposure pattern. <b><G>Business Content</G></b> = SAP-delivered, SAP-maintained content. Mixed modeling
       does not mean "half and half randomly" — it means a deliberate placement decision per artefact, with Datasphere
       as the governed consumption layer on top.
     </Callout>
     <Callout kind="gotcha" title="The two failure modes">
-      <b>1. [[Duplication]]:</b> rebuilding a Business Content model inside Datasphere "because it was easier" — now you
+      <b>1. <G>Duplication</G>:</b> rebuilding a Business Content model inside Datasphere "because it was easier" — now you
       maintain SAP's logic by hand and lose every future update. <b>2. Adaptation vandalism:</b> editing delivered
       content in place, so the next content update either fails or silently overwrites your changes. Rule:{' '}
-      <b>[[Copy-and-Extend]], never by in-place edits</b> of delivered objects.
+      <b><G>Copy-and-Extend</G>, never by in-place edits</b> of delivered objects.
     </Callout>
   </>
 )

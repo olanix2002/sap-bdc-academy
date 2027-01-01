@@ -7,6 +7,7 @@
  * interview in Reference.
  */
 import SqlSandbox from '../../components/SqlSandbox.jsx'
+import { G } from '../../components/Glossary.jsx'
 import { Callout, Section, Mermaid, CompareTable, Code } from '../../components/Primitives.jsx'
 
 const glossary = [
@@ -26,11 +27,11 @@ const visuals = (
   <>
     <Section title="Order history aging from hot to cold, by partition">
       <p className="mb-3 text-sm text-slate-300">
-        [[HANA Cloud]] gives you two kinds of cold space, and knowing which to open is a cost-and-latency decision.
-        The <b>[[Hot tier]]</b> — in-memory tables — is the office fridge: everything within reach, instant,
-        expensive per byte. The <b>[[Cold tier]]</b> — [[HANA Data Lake Files]] — is the deep freezer: [[Parquet]]/[[Delta Lake]]
+        <G>HANA Cloud</G> gives you two kinds of cold space, and knowing which to open is a cost-and-latency decision.
+        The <b><G>Hot tier</G></b> — in-memory tables — is the office fridge: everything within reach, instant,
+        expensive per byte. The <b><G>Cold tier</G></b> — <G>HANA Data Lake Files</G> — is the deep freezer: <G>Parquet</G>/<G>Delta Lake</G>
         files on object storage, cheap per byte, built for scans and archives. Partitioning by order date is what makes
-        tiering mechanical: whole [[Partition]] move, [[Spark]] reads the cold side directly, and nothing
+        tiering mechanical: whole <G>Partition</G> move, <G>Spark</G> reads the cold side directly, and nothing
         is exported — the files stay open-format.
       </p>
     </Section>
@@ -134,7 +135,7 @@ WHERE order_year = 2024; -- partition pruning matters
       </Code>
     </Section>
     <Callout kind="tip" title="One-liner">
-      "HDL Files is [[HANA Cloud]] on object storage — Parquet/Delta partitions that SQL can still reach and Spark reads
+      "HDL Files is <G>HANA Cloud</G> on object storage — Parquet/Delta partitions that SQL can still reach and Spark reads
       natively. Partition by date, tier by access pattern, and consumers keep seeing one logical table while storage
       bills at two prices."
     </Callout>
