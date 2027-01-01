@@ -52,10 +52,10 @@ export default {
  instruction: 'Tap or press 1–6 on the actions in the order ClearSpring experiences them. The SAP name appears only after a correct move.',
  steps: [
  { id: 'forecast', label: 'Sales sees demand rising in the heatwave', business: 'Next month\'s water volume forecast doubles', sapName: 'Demand Forecast', hint: 'Start with the estimate of what customers will want.' },
- { id: 'mrp', label: 'The system compares need with stock', business: 'Gap found: enough bottles, too few caps', sapName: 'Material Planning', hint: 'Which step turns the gap into a decision to make or buy?' },
- { id: 'po', label: 'A production run is authorised for caps and water', business: 'Make 2,000,000 bottles; components reserved', sapName: 'Production Order', hint: 'Before anyone touches the line, someone must authorise the run.' },
- { id: 'issue', label: 'Caps and preforms leave the warehouse', business: 'Components charged to the run', sapName: 'Issue Materials', hint: 'The line needs its inputs pulled from stock.' },
- { id: 'confirm', label: 'The shift reports what it actually made', business: 'Bottles filled, caps applied, some scrap logged', sapName: 'Confirm Production', hint: 'How does the system learn the run actually happened?' },
+ { id: 'mrp', label: 'The system compares need with stock', business: 'Too few caps found — a purchase is requested', sapName: 'Material Planning', hint: 'Which step turns the gap into a decision to make or buy?' },
+ { id: 'po', label: 'A production run is authorised for bottled water', business: 'Make 2,000,000 bottles; caps on order', sapName: 'Production Order', hint: 'Before anyone touches the line, someone must authorise the run.' },
+ { id: 'issue', label: 'Preforms and labels leave the warehouse', business: 'Components charged to the run', sapName: 'Issue Materials', hint: 'The line needs its inputs pulled from stock.' },
+ { id: 'confirm', label: 'The shift reports what it actually made', business: 'Bottles filled, some scrap logged', sapName: 'Confirm Production', hint: 'How does the system learn the run actually happened?' },
  { id: 'gr', label: 'Finished water goes into the warehouse', business: 'Stock of finished goods increases', sapName: 'Receive Finished Goods', hint: 'Finish with sellable product in stock and the run closed.' }
  ],
  success: 'You just built a [[Plan-to-Produce]] process. Each step is a saved [[document]] with its own number, traceable from forecast to shelf.'
@@ -63,11 +63,11 @@ export default {
  explanation: {
  analogy: {
  title: 'a kitchen prep list before a party',
- text: 'You expect 40 guests (the [[Demand Forecast]]). You check the cupboards (the [[Stock Record]]) and find enough pasta but only half the napkins needed ([[Material Planning]]). You write a prep card: cook 40 portions, buy napkins ([[Production Order]]). You take ingredients off the shelf ([[Issue Materials]]), cook and taste-test ([[Confirm Production]]), then plate and store the meals ([[Receive Finished Goods]]). SAP [[SAP S/4HANA]] works the same way: each action is a [[document]], and the prep card is the plan everything else follows.',
+ text: 'You expect 40 guests (the [[Demand Forecast]]). You check the cupboards (the [[Stock Record]]) and find enough pasta but only half the napkins needed ([[Material Planning]]). You write a prep card to cook 40 portions ([[Production Order]]) and raise a purchase request for the napkins you lack — buying napkins is a purchase request, not a Production Order. You take ingredients off the shelf ([[Issue Materials]]), cook and taste-test ([[Confirm Production]]), then plate and store the meals ([[Receive Finished Goods]]). [[SAP S/4HANA]] works the same way: each action is a [[document]], and the prep card is the plan everything else follows.',
  breaksDown: 'A kitchen prep list can be scribbled and ignored; SAP keeps documents linked and auditable. But the plan is only as good as the cupboard count: if the [[Stock Record]] says you have more napkins than you do, the plan under-orders and the party runs out — exactly what happens to ClearSpring\'s caps. Stock accuracy is a discipline, not a system feature (Unverified against current SAP docs).'
  },
  why: 'Production cannot start on a guess. Forecasting says what will be wanted; comparing with stock says what is missing; the production run says what to do about it; and each recorded step means the next plan starts from the truth.',
- how: 'In [[SAP S/4HANA]], the [[Demand Forecast]] feeds [[Material Planning]], which creates the gap and triggers purchasing or a [[Production Order]]. [[Issue Materials]] consumes components, [[Confirm Production]] reports the actual run, and [[Receive Finished Goods]] puts finished product into stock. The whole chain depends on the [[Stock Record]] being right — a wrong count propagates silently into every later step (Unverified). Later, [[SAP Datasphere]] can read or copy those records for reporting, but the business actions happen in S/4HANA first.',
+ how: 'In [[SAP S/4HANA]], the [[Demand Forecast]] feeds [[Material Planning]], which finds the gap: too few caps, so a purchase is requested; for bottled water, a [[Production Order]] authorises the run. [[Issue Materials]] consumes components, [[Confirm Production]] reports the actual run, and [[Receive Finished Goods]] puts finished product into stock. The whole chain depends on the [[Stock Record]] being right — a wrong count propagates silently into every later step (Unverified). Later, [[SAP Datasphere]] can read or copy those records for reporting, but the business actions happen in S/4HANA first.',
  sapTerms: [
  '[[Plan-to-Produce]] — the name of this whole six-step process.',
  '[[Demand Forecast]] and [[Material Planning]] — the two steps that decide what must happen.',
@@ -78,9 +78,9 @@ export default {
  },
  glossary,
  failureScenario: {
- title: 'The stock record is wrong, so planning orders too few caps',
+ title: 'The stock record is wrong, so planning requests too few caps',
  setup: 'ClearSpring expects a heatwave and a doubled forecast. Caps sit in a rack, but nobody counted them properly last month: the [[Stock Record]] says 300,000 caps when only 80,000 are really there.',
- breakAction: '[[Material Planning]] runs against the inflated stock record, sees a smaller gap than reality, and releases a smaller cap order.',
+ breakAction: '[[Material Planning]] runs against the inflated stock record, sees a smaller gap than reality, and requests a smaller purchase of caps.',
  consequence: 'Halfway through the run the line stops: the real cap count was never there. Emergency orders, idle labour and late deliveries follow. The forecast was right and the plan was right — the [[Stock Record]] underneath them was wrong, and the system had no way to know.',
  fix: 'Make the [[Stock Record]] trustworthy before trusting the plan: cycle counts at the caps rack, quick counts after known movements, and investigate variances instead of adjusting them away. When planning output looks wrong, check the stock record first — it is the input every later step inherits.'
  },
@@ -115,13 +115,13 @@ export default {
  reference: {
  cheat: <pre className="code"><code>{`ClearSpring heatwave run (business → SAP name)
 1. Demand doubles → Demand Forecast
-2. Need vs stock compared → Material Planning (gap: caps)
-3. Run authorised → Production Order
+2. Need vs stock compared → Material Planning (too few caps → purchase requested)
+3. Water run authorised → Production Order
 4. Components pulled from stock → Issue Materials
 5. Shift reports actual output → Confirm Production
 6. Finished water stored → Receive Finished Goods
 
-Root cause rule: wrong [[Stock Record]] → wrong plan → line stops.
+Root cause rule: wrong Stock Record → wrong plan → line stops.
 Count first, plan second. (Unverified against current SAP docs.)`}</code></pre>,
  interview: [
  { id: 'q1', level: 'Beginner', q: 'Walk me through Plan-to-Produce in plain English.', a: ['<b>Plain English:</b> we guess the demand, check what we have, decide the gap, authorise a run, consume materials, report the run, store the result.', '<b>SAP names:</b> Demand Forecast → Material Planning → Production Order → Issue Materials → Confirm Production → Receive Finished Goods.', '<b>Key distinction:</b> the forecast is an estimate and the stock record is a claim — the plan is only as true as both.'] },

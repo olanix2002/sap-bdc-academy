@@ -37,7 +37,7 @@ export default {
  ],
  problem: {
  title: 'Sales and Finance report different monthly revenue',
- situation: 'Monday morning. Sales presents June revenue of $48,200 from their own dashboard. Finance\'s close report says $47,600. Same company, same month, two numbers. Someone has to explain which is right — and why they ever differed.',
+ situation: 'Monday morning. Sales presents June revenue of $48,200 from their own dashboard — it includes a June 28 invoice for $600. Finance\'s close report says $47,600 because that invoice is not in the ledger yet. Same company, same month, two numbers. Someone has to explain which is right — and why they ever differed.',
  predict: 'Before looking at any figure, what is the most likely first question?',
  choices: [
  { id: 'who', label: 'Who built each number, and from which transactions?', hint: 'Hold that thought. Two numbers usually means two different transaction sets or timing — assemble the process and see.' },
@@ -52,18 +52,18 @@ export default {
  instruction: 'Tap or press 1–5 on the actions in the order ClearSpring\'s Finance team experiences them at month-end. The R2R step name appears only after a correct move.',
  steps: [
  { id: 'record', label: 'The month\'s business events get recorded', business: 'Invoices, payments, deliveries posted to the ledger', sapName: 'Record Transactions', hint: 'Start where every number starts: the events themselves.' },
- { id: 'recon', label: 'Two sets of numbers are compared', business: 'Sales dashboard vs ledger: a $600 gap appears', sapName: 'Reconciliation', hint: 'Which step turns "two numbers differ" into "here is exactly why"?' },
- { id: 'adj', label: 'Correcting entries are posted', business: 'A late invoice is posted into June', sapName: 'Post Adjustments', hint: 'Once the gap is understood, someone must fix the books — deliberately.' },
+ { id: 'recon', label: 'Two sets of numbers are compared', business: 'Sales $48,200 vs ledger $47,600: June 28 invoice missing', sapName: 'Reconciliation', hint: 'Which step turns "two numbers differ" into "here is exactly why"?' },
+ { id: 'adj', label: 'The missing June 28 invoice is posted', business: '$600 invoice posted into June before close', sapName: 'Post Adjustments', hint: 'Once the gap is understood, someone must fix the books — deliberately.' },
  { id: 'close', label: 'The month is checked and locked', business: 'Period close: no quiet changes afterwards', sapName: 'Period Close', hint: 'What step stops next month\'s postings from rewriting June?' },
- { id: 'report', label: 'The final number is published', business: 'June revenue: one agreed figure', sapName: 'Report', hint: 'Finish with the published number everyone can quote.' }
+ { id: 'report', label: 'The final number is published', business: 'June revenue: $48,200 agreed by Sales and Finance', sapName: 'Report', hint: 'Finish with the published number everyone can quote.' }
  ],
  success: 'You just built a [[Record-to-Report]] process. Each step is a saved [[document]] or locked state, traceable from transaction to published number.'
  },
  explanation: {
  analogy: {
  title: 'two people counting the same jar of marbles',
- text: 'Two people count one jar. One counts while marbles are still being added (Sales, mid-month dashboard). The other waits until the jar is sealed and counts everything (Finance, after [[Period Close]]). Both counts can be honest and still differ — because one includes late marbles and the other does not. [[Record-to-Report]] is the agreed procedure: [[Reconciliation]] finds the difference, [[Adjustment]] fixes the books, the [[Period Close]] seals it, and the [[Report]] publishes one number. SAP [[SAP S/4HANA]] keeps every marble\'s receipt: each [[Transaction]] is a [[document]] in the [[Ledger]].',
- breaksDown: 'Two honest counts can stay two numbers if nobody reconciles; SAP does not reconcile for you. And the seal is only as strong as its enforcement: whether a closed period truly blocks new postings depends on configuration and permissions (Unverified). A late posting that slips through rewrites a published figure — which is exactly this lesson\'s failure.'
+ text: 'Two people count the same jar of marbles for June. Sales counts 48,200 because their dashboard includes 600 marbles from a June 28 invoice; Finance counts 47,600 because that invoice is not yet in the ledger. [[Record-to-Report]] is the agreed procedure: [[Reconciliation]] finds the missing 600, [[Adjustment]] records them in June, [[Period Close]] seals the jar, and [[Report]] publishes one agreed figure — $48,200. [[SAP S/4HANA]] keeps every marble\'s receipt: each [[Transaction]] is a [[document]] in the [[Ledger]].',
+ breaksDown: 'Two honest counts can stay two numbers if nobody reconciles; SAP does not decide which figure is right for you. And the seal is only as strong as its enforcement: whether a closed period truly blocks new postings depends on configuration and permissions (Unverified). In the broken version, Finance skips reconciliation, publishes $47,600, then posts the June 28 invoice on July 3 into June — a late posting that rewrites the published figure silently.'
  },
  why: 'A business runs on one agreed set of numbers per period. Without reconciliation, close, and controlled adjustments, every report is a private estimate, and "which number is right" becomes a standing argument instead of a closed question.',
  how: 'In [[SAP S/4HANA]], [[Transaction]] fills the [[Ledger]]; [[Reconciliation]] compares candidate numbers (dashboards, sub-ledgers, the ledger itself); agreed corrections are [[Adjustment]]; the [[Period Close]] verifies and locks; the [[Report]] publishes. A [[Late Posting]] into a closed period is the classic way a published figure silently changes — which is why close discipline is a governance control, not housekeeping. Later, [[SAP Datasphere]] can read or copy these records for analysis, but the authoritative numbers come from S/4HANA first.',
@@ -78,10 +78,10 @@ export default {
  glossary,
  failureScenario: {
  title: 'A late posting changes a figure already reported',
- setup: 'June closed at $47,600 and Sales was told to quote that. On July 3rd, an invoice dated June 28th is finally keyed into the system.',
- breakAction: 'The [[Late Posting]] lands in June\'s books after the [[Period Close]] — or the close failed to lock, and anyone can post into any period.',
+ setup: 'Sales\' June dashboard shows $48,200 including a June 28 invoice for $600; the ledger still shows $47,600 because that invoice has not been posted.',
+ breakAction: 'Finance skips [[Reconciliation]], publishes $47,600 as June\'s figure, and only on July 3rd posts the June 28 $600 invoice into June — after the figure was published.',
  consequence: 'June now totals $48,200. Everyone who quoted $47,600 is quietly wrong: dashboards, board packs and Sales\' number all disagree with the ledger, and nobody chose to change the published figure. Whether the posting is even possible depends on whether the period was truly locked (Unverified).',
- fix: 'Two layers. Prevention: enforce [[Period Close]] so post-close postings are blocked or routed to the next open period as explicit, approved adjustments. Detection: when a reported figure changes without anyone deciding to change it, diff the ledger against the snapshot that was published — the [[Late Posting]] will be the row that appeared after the cut-off. Then state the correction openly: "June revenue was restated from $47,600 to $48,200 because invoice X posted late."',
+ fix: 'Normal flow: [[Reconciliation]] finds the missing June 28 invoice, [[Adjustment]] posts it into June before close, [[Period Close]] locks the period, and [[Report]] publishes $48,200. Also enforce the close so post-close postings are blocked or routed to the next open period as explicit, approved adjustments — and when a reported figure changes without anyone deciding to change it, diff the ledger against the published snapshot to find the [[Late Posting]], then restate openly: "June revenue was restated from $47,600 to $48,200 because the June 28 invoice posted late."',
  },
  breakLab: undefined,
  assessment: {
@@ -114,13 +114,14 @@ export default {
  reference: {
  cheat: <pre className="code"><code>{`ClearSpring June close (business → R2R step)
 1. Post June's events → Record Transactions
-2. Sales $48,200 vs ledger $47,600 → Reconciliation
-3. Late June invoice keyed → Post Adjustments
+2. Sales $48,200 vs ledger $47,600 ($600 June 28 invoice) → Reconciliation
+3. Post the June 28 invoice → Post Adjustments
 4. Checks done, period locked → Period Close
-5. One agreed number published → Report
+5. One agreed number published: $48,200 → Report
 
-Failure rule: a [[Late Posting]] after close silently rewrites
-the published figure. Lock the period, or restate out loud.
+Failure rule: skip reconciliation, publish $47,600, then post the
+June 28 invoice on July 3 into June → Late Posting rewrites the
+published figure. Lock the period, or restate out loud.
 (Period locking depends on configuration — Unverified.)`}</code></pre>,
  interview: [
  { id: 'q1', level: 'Beginner', q: 'Walk me through Record-to-Report in plain English.', a: ['<b>Plain English:</b> record the month\'s events, compare the numbers, post the corrections, seal the period, publish the figure.', '<b>R2R steps:</b> Record Transactions → Reconciliation → Post Adjustments → Period Close → Report.', '<b>Key distinction:</b> adjustments are deliberate, named decisions; late postings are accidental changes to published history.'] },

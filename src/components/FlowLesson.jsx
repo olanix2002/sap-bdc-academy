@@ -27,7 +27,7 @@ import { useState } from 'react'
 import { BookOpen, Puzzle, Unplug, CheckCircle2, Circle, ChevronLeft, ChevronRight, ChevronDown, Clock, Layers, AlertTriangle, Info, Sparkles, Library } from 'lucide-react'
 import { useProgress } from '../lib/progress.js'
 import { Curriculum } from '../data/curriculum.js'
-import { GlossaryProvider, G, RichText, stripMarkers } from './Glossary.jsx'
+import { GlossaryProvider, G, RichText, PlainText, stripMarkers } from './Glossary.jsx'
 import FlowPuzzle from './FlowPuzzle.jsx'
 
 const SECTIONS = [
@@ -69,8 +69,8 @@ export default function FlowLesson({ lesson, onNavigate }) {
             {!lesson.lastVerified && <span className="chip border border-edge bg-ink text-slate-400">Unverified against current docs</span>}
             <span className="flex items-center gap-1 text-slate-500"><Clock size={12} /> {lesson.duration || meta?.duration || '20 min'}</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white md:text-3xl">{lesson.title}</h1>
-          {lesson.subtitle && <p className="mt-1.5 max-w-3xl text-sm text-slate-400">{lesson.subtitle}</p>}
+          <h1 className="text-2xl font-bold tracking-tight text-white md:text-3xl"><PlainText text={lesson.title} /></h1>
+          {lesson.subtitle && <p className="mt-1.5 max-w-3xl text-sm text-slate-400"><PlainText text={lesson.subtitle} /></p>}
           {lesson.prerequisites?.length > 0 && (
             <p className="mt-2 text-xs text-slate-500">
               Prerequisites: {lesson.prerequisites.map((p, i) => <span key={p}>{i > 0 && ', '}<button type="button" onClick={() => onNavigate(p)} className="text-brand underline">{p}</button></span>)}
@@ -126,15 +126,15 @@ function ProblemStep({ data }) {
   if (!data) return null
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold text-white">{data.title || 'The business problem'}</h2>
+      <h2 className="text-xl font-bold text-white"><PlainText text={data.title || 'The business problem'} /></h2>
       <p className="text-[15px] leading-relaxed text-slate-300"><RichText text={data.situation} /></p>
       <div className="card p-4">
-        <p className="mb-3 text-sm font-semibold text-white">{data.predict || 'What do you predict happens next?'}</p>
+        <p className="mb-3 text-sm font-semibold text-white"><PlainText text={data.predict || 'What do you predict happens next?'} /></p>
         <div className="grid gap-2 sm:grid-cols-2">
           {(data.choices || []).map(c => (
             <button key={c.id} type="button" onClick={() => setPredicted(c.id)} className={`flex min-h-[44px] items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition focus:outline-none focus:ring-2 focus:ring-brand/60 ${predicted === c.id ? 'border-brand bg-brand/15 text-white' : 'border-edge bg-panel text-slate-200 hover:bg-edge/40'}`}>
               {predicted === c.id ? <CheckCircle2 size={15} className="shrink-0 text-brand" /> : <Circle size={14} className="shrink-0 text-slate-600" />}
-              <span>{c.label}</span>
+              <span><PlainText text={c.label} /></span>
             </button>
           ))}
         </div>
@@ -175,7 +175,7 @@ function NameStep({ data }) {
           <div className="space-y-3">
             {data.levels.map((l, i) => (
               <div key={i} className="rounded-lg border border-edge bg-ink/50 p-3">
-                <p className="text-sm font-bold text-brand">{l.name}</p>
+                <p className="text-sm font-bold text-brand"><PlainText text={l.name} /></p>
                 <p className="mt-1 text-sm leading-relaxed text-slate-300"><RichText text={l.text} /></p>
                 {l.example && <p className="mt-1.5 text-xs text-slate-400"><b>ClearSpring example:</b> <RichText text={l.example} /></p>}
               </div>
@@ -212,7 +212,7 @@ function BreakStep({ data, lab }) {
       <h2 className="text-xl font-bold text-white">Break it — and see the business consequence</h2>
       {data && (
         <div className="card space-y-3 p-4">
-          <p className="text-sm font-semibold text-white">{data.title}</p>
+          <p className="text-sm font-semibold text-white"><PlainText text={data.title} /></p>
           <p className="text-sm leading-relaxed text-slate-300"><b className="text-slate-400">Setup: </b><RichText text={data.setup} /></p>
           <p className="text-sm leading-relaxed text-bad"><b>Remove or fail: </b><RichText text={data.breakAction} /></p>
           <p className="text-sm leading-relaxed text-slate-200"><b className="text-bad">Business consequence: </b><RichText text={data.consequence} /></p>
@@ -236,13 +236,13 @@ function ProveStep({ data, lessonId, quizScore, onSave, isBookmarked, toggleBook
       <p className="text-[15px] leading-relaxed text-slate-300"><RichText text={data.scenario} /></p>
       {qs.map((q, qi) => (
         <fieldset key={qi} className="card space-y-2 p-4">
-          <legend className="text-sm font-semibold text-white">{qi + 1}. {q.q}</legend>
+          <legend className="text-sm font-semibold text-white">{qi + 1}. <PlainText text={q.q} /></legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {(q.options || []).map(o => (
               <button key={o.id} type="button" onClick={() => { setAnswers(a => ({ ...a, [qi]: o.id })); setChecked(false) }}
                 className={`flex min-h-[44px] items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition focus:outline-none focus:ring-2 focus:ring-brand/60 ${answers[qi] === o.id ? 'border-brand bg-brand/15 text-white' : 'border-edge bg-panel text-slate-200 hover:bg-edge/40'}`}>
                 <span className={`h-2 w-2 shrink-0 rounded-full ${answers[qi] === o.id ? 'bg-brand' : 'bg-slate-600'}`} />
-                <span>{o.label}</span>
+                <span><PlainText text={o.label} /></span>
               </button>
             ))}
           </div>
@@ -339,7 +339,7 @@ function ReferencePanel({ data, lessonId }) {
                 <div key={qid} className="card overflow-hidden">
                   <button type="button" onClick={() => setOpen(o => ({ ...o, [qid]: !o[qid] }))} className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-edge/30">
                     <span className="chip bg-brand/15 text-brand">{it.level || 'Beginner'}</span>
-                    <span className="flex-1 font-medium text-slate-100">{it.q}</span>
+                    <span className="flex-1 font-medium text-slate-100"><PlainText text={it.q} /></span>
                     <span>{isOpen ? '−' : '+'}</span>
                   </button>
                   {isOpen && (

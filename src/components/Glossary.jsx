@@ -70,6 +70,11 @@ export function stripMarkers(html) {
   return String(html || '').replace(/\[\[([^\]]+)\]\]/g, '$1')
 }
 
+/** Render [[Term]] markers as plain text — for labels and answer buttons, where a nested tappable button would be invalid. */
+export function PlainText({ text }) {
+  return <>{stripMarkers(text)}</>
+}
+
 /** Callable from rich text strings that use [[Term]] markers. */
 export function RichText({ text, plain = false }) {
   const parts = String(text || '').split(/(\[\[[^\]]+\]\])/g)

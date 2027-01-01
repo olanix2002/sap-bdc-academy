@@ -61,7 +61,7 @@ export default {
   explanation: {
     analogy: {
       title: 'a five-step handover with receipts',
-      text: 'Think of shipping a parcel. You write the order on paper (receipt 1). The warehouse writes a packing slip (receipt 2). The driver signs when the box leaves the dock (receipt 3). You mail the bill (receipt 4). The customer pays and you stamp the bill paid (receipt 5). SAP [[SAP S/4HANA]] works the same way: each receipt is a [[document]], and the numbers link them together.',
+      text: 'Think of shipping a parcel. You write the order on paper (receipt 1). The warehouse writes a packing slip (receipt 2). The driver signs when the box leaves the dock (receipt 3). You mail the bill (receipt 4). The customer pays and you stamp the bill paid (receipt 5). [[SAP S/4HANA]] works the same way: each receipt is a [[document]], and the numbers link them together.',
       breaksDown: 'A paper receipt can be lost or rewritten; SAP documents stay linked and auditable. Also, real companies can split one order into several deliveries and invoices. Most importantly, this lesson assumes a simple delivery-related sale: when ownership transfers and when revenue is recognised depend on contract terms and accounting rules, not automatically on the warehouse or invoice step. (Unverified against current SAP docs.)'
     },
     why: 'Businesses need to know at every moment: what did the customer ask for, what did we ship, do they owe us money, and have we been paid? Separating the five steps answers those five different questions without mixing them up.',

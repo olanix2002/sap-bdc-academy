@@ -52,18 +52,18 @@ export default {
  title: 'Puzzle: put the five business actions in order',
  instruction: 'Tap or press 1–5 on the actions in the order ClearSpring and PackRight experience them. The SAP name appears only after a correct move.',
  steps: [
- { id: 'req', label: 'The plant tells purchasing it needs bottles', business: 'Internal request: 500 empty bottles', sapName: 'Purchase Requisition', hint: 'Start with the internal need, before anyone contacts the supplier.' },
+ { id: 'req', label: 'The plant tells purchasing it needs bottles', business: 'Internal request: 500 cartons of empty bottles', sapName: 'Purchase Requisition', hint: 'Start with the internal need, before anyone contacts the supplier.' },
  { id: 'po', label: 'Purchasing sends PackRight a firm order', business: 'Commitment: 500 cartons at an agreed price', sapName: 'Purchase Order', hint: 'The supplier needs something it can ship against.' },
  { id: 'gr', label: 'The truck arrives and the dock counts it', business: '450 cartons received into stock', sapName: 'Goods Receipt', hint: 'What evidence records what physically arrived?' },
- { id: 'inv', label: 'PackRight bills for 500 cartons', business: 'Invoice states what the supplier delivered', sapName: 'Supplier Invoice', hint: 'Now the supplier states its side. Which document must be checked against it?' },
+ { id: 'inv', label: 'PackRight bills for 500 cartons', business: 'Invoice states what the supplier is charging for', sapName: 'Supplier Invoice', hint: 'Now the supplier states its side. Which document must be checked against it?' },
  { id: 'pay', label: 'ClearSpring pays the accepted amount', business: 'Money leaves for the agreed quantity', sapName: 'Payment', hint: 'Finish with the money moving and the payable cleared.' }
  ],
  success: 'You just built a [[Procure-to-Pay]] process. Each step is a saved [[document]] with its own number, traceable back to the requisition.'
  },
  explanation: {
  analogy: {
- title: 'a delivery note, a till receipt and a claim',
- text: 'Imagine ordering 500 bricks. The order form is your list. The delivery note the driver hands you is what actually arrived. The supplier\'s claim is what they want paid. A sensible buyer compares all three before paying — and only pays for bricks that arrived. SAP [[SAP S/4HANA]] works the same way: the [[Purchase Order]], [[Goods Receipt]] and [[Supplier Invoice]] are three separate [[document]]s, and comparing them is called a [[Three-Way Match]].',
+ title: 'an order form, a delivery note and a bill',
+ text: 'Imagine ordering 500 bricks. The order form is your list. The delivery note the driver hands you is what actually arrived. The supplier\'s claim is what they want paid. A sensible buyer compares all three before paying — and only pays for bricks that arrived. [[SAP S/4HANA]] works the same way: the [[Purchase Order]], [[Goods Receipt]] and [[Supplier Invoice]] are three separate [[document]]s, and comparing them is called a [[Three-Way Match]].',
  breaksDown: 'A paper comparison can be skipped or fudged; SAP keeps the documents linked and auditable. But the check is not purely mechanical: whether SAP blocks a mismatched invoice automatically depends on configuration and tolerances — for example, small quantity differences may be allowed through. Agree those rules with Finance (Unverified against current SAP docs).'
  },
  why: 'Purchasing, the receiving dock and Accounts Payable each hold a different fact: what was ordered, what arrived, what was billed. Paying without comparing them means paying the supplier\'s version of events, not the company\'s.',
