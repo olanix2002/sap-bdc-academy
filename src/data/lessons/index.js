@@ -77,6 +77,7 @@ export function getLesson(id) {
 
 import cs0 from '../flow/cs0.jsx'
 import p2p1 from '../flow/p2p1.jsx'
+import ptp1 from '../flow/ptp1.jsx'
 import m2l2Flow from '../flow/m2l2.jsx'
 
 // m2l2 keeps its original URL and localStorage keys — only its renderer and
@@ -84,5 +85,6 @@ import m2l2Flow from '../flow/m2l2.jsx'
 LESSON_MAP.m2l2 = m2l2Flow
 LESSON_MAP.cs0 = cs0
 LESSON_MAP.p2p1 = p2p1
+LESSON_MAP.ptp1 = ptp1
 
 export const WRITTEN_LESSON_IDS = Object.keys(LESSON_MAP)

@@ -16,7 +16,8 @@ export const MODULES = [
     color: '#7CC4FF',
     lessons: [
       { id: 'cs0', title: 'How ClearSpring Water sells one order', sub: 'Business action first, SAP name second', status: 'ready', duration: '15 min', tags: ['Level 0', 'Order-to-Cash'] },
-      { id: 'p2p1', title: 'Procure-to-Pay: 500 cartons ordered, 450 arrived', sub: 'Three-way match — business action first, SAP name second', status: 'ready', duration: '15 min', tags: ['Level 0', 'Procure-to-Pay'] }
+      { id: 'p2p1', title: 'Procure-to-Pay: 500 cartons ordered, 450 arrived', sub: 'Three-way match — business action first, SAP name second', status: 'ready', duration: '15 min', tags: ['Level 0', 'Procure-to-Pay'] },
+      { id: 'ptp1', title: 'Plan-to-Produce: a heatwave and the missing caps', sub: 'Forecast to finished goods — business action first, SAP name second', status: 'ready', duration: '15 min', tags: ['Level 0', 'Plan-to-Produce'] }
     ]
   },
   {
