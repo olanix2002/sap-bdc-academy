@@ -88,8 +88,8 @@ Q1 -->|Yes| Q2{"DHCDCMON on ABAP source:<br/>CDC capture active?"}
 Q2 -->|No| A2[Delta history lost / trigger inactive<br/>re-initialize or re-enable capture]
 Q2 -->|Yes| Q3{"ODQ-based extractor path?<br/>(ODQMON only here)"}
 Q3 -->|Yes - no deltas| A1[Extractor / ODQ subscription problem]
-Q3 -->|No or OK| A4[Target should be fresh —<br/>recheck the model]}
-caption="Start with the flow, then ABAP-source capture (DHCDCMON / DHRDBMON); ODQMON is only for an ODQ-based extractor path. (Unverified)"
+Q3 -->|No or OK| A4[Target should be fresh —<br/>recheck the model]`}
+        caption="Start with the flow, then ABAP-source capture (DHCDCMON / DHRDBMON); ODQMON is only for an ODQ-based extractor path. (Unverified)"
       />
     </Section>
     <Callout kind="note" title="How the pieces can fit on S/4HANA">
