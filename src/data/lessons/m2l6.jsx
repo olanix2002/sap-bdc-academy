@@ -1,10 +1,27 @@
 /**
  * Module 2, Lesson 6 — Concept Cards: BW Bridge & Premium Outbound
  * Concept-only. Interactive expandable cards + Beginner→Senior Q&A.
+ * Converted to the flow format (m2l1 template): same id `m2l6`, so the hash
+ * URL, completedLessons.m2l6 and bookmarks stay connected. Diagrams and the
+ * interactive concept cards live in "Name it" (visuals); the recall exercise
+ * is "Practice"; cheat sheet + interview in Reference.
  */
 import { useState } from 'react'
 import { ChevronDown, Archive, Waypoints, ArrowLeftRight, Upload, Database } from 'lucide-react'
-import { Analogy, Callout, Section, Mermaid, CompareTable, Code } from '../../components/Primitives.jsx'
+import { Callout, Section, Mermaid, CompareTable, Code } from '../../components/Primitives.jsx'
+
+const glossary = [
+  { term: 'BW Bridge', def: 'A transition / coexistence mechanism: it lets a [[SAP Datasphere]]/BDC landscape reach existing BW content while the organisation is still mid-migration — without a big-bang cutover. A temporary footbridge, not the finished building.', note: 'Not an endpoint: a permanent bridge becomes technical debt with two ways to do the same thing.' },
+  { term: 'BW/4HANA model transfer', def: 'The path for moving BW/4HANA models into the Datasphere/BDC world — planned per model, tied to a real trigger (the model next changes materially), not as a bulk rewrite. The movers who carry your furniture one box at a time.' },
+  { term: 'Premium Outbound connection', def: 'An outbound connectivity option: instead of Datasphere pulling from the source, the source pushes data out via a supported outbound route. It changes the direction of arrival — not the modelling, and not a delta mechanism.', note: 'Direction (push vs pull) and change-capture (CDC/ODQ) are orthogonal axes.' },
+  { term: 'PCE data product generator', def: 'The BW on HANA PCE (private cloud edition) data product generator: publishes existing BW-on-HANA content as BDC data products, protecting the BW investment without rebuilding it by hand. A generator/packager, not a modelling tool.' },
+  { term: 'BW/4HANA', def: 'The simplified, HANA-based BW generation. It remains supported — nothing forces a migration today. The strategic target for new data-fabric workloads is Datasphere/BDC.' },
+  { term: 'SAP Datasphere', def: 'SAP\'s cloud data service — the strategic target for new data-fabric workloads, and where the bridge, transfer and generator move existing BW content toward.' },
+  { term: 'Business Data Cloud', def: 'SAP Business Data Cloud (BDC): the Databricks-foundation layer with SAP data products; the PCE generator publishes BW content into this world.' },
+  { term: 'Business Builder', def: 'A deprecated Datasphere builder (new work goes to Data Builder) — an adjacent deprecation to keep straight; none of the four cards in this lesson is deprecated.' },
+  { term: 'Data Intelligence', def: 'SAP Data Intelligence — at end of maintenance; another adjacent deprecation, not part of the migration vocabulary above.' },
+  { term: 'CDC', def: 'Change Data Capture — how changes are captured (Lesson 2.3). Distinct from Premium Outbound, which describes the direction data arrives.' }
+]
 
 const CARDS = [
   {
@@ -100,34 +117,44 @@ function Cards() {
   )
 }
 
-const concept = (
+const visuals = (
   <>
-    <Analogy title="the renovation bridge, the movers, and the export crate">
-      <p>
-        This lesson is four <b>concept-only</b> pieces of vocabulary that come up when an organisation with an existing
-        BW investment moves toward Datasphere/BDC. Four analogies:
-      </p>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5">
-        <li><b className="text-brand">BW Bridge</b> — a temporary <em>footbridge</em> over a construction site, so people can still cross while the building is being rebuilt. It is not the finished building.</li>
-        <li><b className="text-accent">BW/4HANA model transfer</b> — the <em>movers</em> who carry your furniture into the new place, one box at a time, when you decide to move it.</li>
-        <li><b>Premium Outbound connection</b> — the source <em>shipping</em> goods to you on a supported carrier route, instead of you going to collect them.</li>
-        <li><b>BW on HANA PCE data product generator</b> — an <em>export crate</em> that packs your existing BW holdings so they can be shipped and consumed as BDC data products.</li>
-      </ul>
-      <Callout kind="note" title="Why these are concept-only">
-        You will not click through these in a trial tenant, and you should not pretend to have. But an architect is
-        regularly asked "we have a big BW investment — what happens to it?" Naming these correctly, and knowing they are
-        transition/packaging tools rather than endpoints, is exactly what separates a senior answer from a vague one.
-      </Callout>
-    </Analogy>
-
-    <Section n={1} title="The one question they all answer">
-      <p>
+    <Section title="Where each capability sits in the migration story">
+      <Mermaid
+        chart={`flowchart LR
+subgraph OLD["Existing BW investment"]
+BW[("BW / BW/4HANA<br/>incl. on HANA PCE")]
+end
+subgraph TRANSITION["Transition"]
+BR[BW Bridge<br/>reach BW from new stack]
+MT[Model transfer<br/>move models over]
+PCE[PCE data product generator<br/>pack BW as data products]
+end
+subgraph NEW["Target"]
+DS[Datasphere / BDC<br/>model & govern]
+OUT[Premium Outbound<br/>source pushes data]
+end
+BW --> BR --> DS
+BW --> MT --> DS
+BW --> PCE --> DS
+OUT -.->|alternative arrival path| DS
+style BR fill:#E8F1FF,stroke:#4FA8FF
+style MT fill:#FFF6DE,stroke:#F0AB00
+style PCE fill:#EAFBF3,stroke:#3DD68C`}
+        caption="Bridge, transfer and the PCE generator all move existing BW content toward Datasphere/BDC. Premium Outbound is an alternative arrival path, not a migration tool."
+      />
+    </Section>
+    <Section title="The one question they all answer">
+      <p className="text-sm leading-relaxed text-slate-300">
         Every one of these exists to answer: <b>"what happens to the BW investment we already have?"</b> The honest
         answer is coexistence and gradual movement — not deletion, and not a big-bang migration. These four capabilities
         are the vocabulary for that conversation.
       </p>
     </Section>
-
+    <Section title="Interactive concept cards">
+      <p className="mb-3 text-sm text-slate-400">Expand each card for the plain-English positioning and the gotcha to avoid.</p>
+      <Cards />
+    </Section>
     <Callout kind="deprecation" title="Related direction-of-travel notes (from your OneNote set)">
       BW/4HANA remains supported; Datasphere/BDC is the strategic target for new workloads. Adjacent deprecations to keep
       straight: <b>Business Builder</b> is deprecated (build in Data Builder) and <b>Data Intelligence</b> is at end of
@@ -135,62 +162,6 @@ const concept = (
       difference precisely.
     </Callout>
   </>
-)
-
-const visuals = (
-  <>
-    <Section title="Where each capability sits in the migration story">
-      <Mermaid
-        chart={`flowchart LR
-  subgraph OLD["Existing BW investment"]
-    BW[("BW / BW/4HANA<br/>incl. on HANA PCE")]
-  end
-  subgraph TRANSITION["Transition"]
-    BR[BW Bridge<br/>reach BW from new stack]
-    MT[Model transfer<br/>move models over]
-    PCE[PCE data product generator<br/>pack BW as data products]
-  end
-  subgraph NEW["Target"]
-    DS[Datasphere / BDC<br/>model & govern]
-    OUT[Premium Outbound<br/>source pushes data]
-  end
-  BW --> BR --> DS
-  BW --> MT --> DS
-  BW --> PCE --> DS
-  OUT -.->|alternative arrival path| DS
-  style BR fill:#E8F1FF,stroke:#4FA8FF
-  style MT fill:#FFF6DE,stroke:#F0AB00
-  style PCE fill:#EAFBF3,stroke:#3DD68C`}
-        caption="Bridge, transfer and the PCE generator all move existing BW content toward Datasphere/BDC. Premium Outbound is an alternative arrival path, not a migration tool."
-      />
-    </Section>
-
-    <Section title="Interactive concept cards">
-      <p className="mb-3 text-sm text-slate-400">Expand each card for the plain-English positioning and the gotcha to avoid.</p>
-      <Cards />
-    </Section>
-  </>
-)
-
-const lab = (
-  <div className="space-y-5">
-    <Callout kind="note" title="This lesson is concept-only — the lab is a recall exercise">
-      There is nothing to click in a tenant and no SQL to run. The lab is: close the cards, and for each of the four
-      capabilities, say aloud (1) what it is, (2) when it is relevant, and (3) the gotcha. If you can do that for all
-      four, you are ready for the question.
-    </Callout>
-    <Section title="Self-check table — cover the right column and recall">
-      <CompareTable
-        columns={['Capability', 'One-line "when relevant"', 'Gotcha to avoid']}
-        rows={[
-          ['BW Bridge', 'Reaching BW content from the new stack during transition', 'Not an endpoint — a permanent bridge is debt'],
-          ['BW/4HANA model transfer', 'Moving a specific model over, tied to a trigger', 'Bulk "migrate everything" is re-platforming in disguise'],
-          ['Premium Outbound', 'Source pushes data via a supported outbound route', 'Direction ≠ delta mechanism; they are orthogonal'],
-          ['PCE data product generator', 'Packing existing BW-on-HANA PCE content as BDC data products', 'A generator/packager, not a modelling tool']
-        ]}
-      />
-    </Section>
-  </div>
 )
 
 const cheat = (
@@ -206,21 +177,19 @@ const cheat = (
         ]}
       />
     </Section>
-
     <Section title="Distinguish direction from mechanism">
       <Code lang="bash" title="Two axes people confuse">
-{`# AXIS 1 — DIRECTION (how data arrives)
-#   pull  -> Datasphere reads from the source (default)
-#   push  -> Premium Outbound: source sends data out
+        {`# AXIS 1 — DIRECTION (how data arrives)
+# pull -> Datasphere reads from the source (default)
+# push -> Premium Outbound: source sends data out
 
 # AXIS 2 — MECHANISM (how changes are captured)
-#   CDC / APE / RDB / ODQ  (Lesson 2.3)
+# CDC / APE / RDB / ODQ (Lesson 2.3)
 
 # These are orthogonal. "Premium Outbound" answers AXIS 1,
 # not AXIS 2. Do not describe it as a delta mechanism.`}
       </Code>
     </Section>
-
     <Callout kind="tip" title="One-liner for the BW-investment question">
       "Nothing gets deleted. BW/4HANA stays supported. For the transition I would use the BW Bridge to keep existing
       content reachable, transfer specific models over when there is a real trigger, and use the PCE data product
@@ -282,12 +251,133 @@ const interview = [
 ]
 
 export default {
+  format: 'flow',
   id: 'm2l6',
+  level: 'Module 2 · Data Integration & Connectivity',
   title: 'Concept Cards: BW Bridge & Premium Outbound',
   subtitle: 'Concept-only vocabulary for the BW-investment conversation — BW Bridge, model transfer, Premium Outbound, and the PCE data product generator.',
   duration: '15 min',
-  tags: ['Concept-only', 'Migration', 'BW'],
-  source: 'curriculum',
-  tabs: { concept, visuals, lab, cheat },
-  interview
+  prerequisites: ['m1l1'],
+  objectives: [
+    'Name the four capabilities and the one question they all answer ("what happens to the BW investment?")',
+    'Position the BW Bridge as transition/coexistence, not an endpoint',
+    'Separate direction (Premium Outbound push vs pull) from change-capture mechanism (CDC/ODQ)',
+    'Answer "do we have to migrate everything?" with move-what-when-why, not yes/no'
+  ],
+  problem: {
+    title: 'The CIO asks: "we have a big BW investment — what happens to it?"',
+    situation: 'ClearSpring Water\'s group runs a large [[BW/4HANA]] investment (including an on-prem PCE landscape) while the data team moves toward [[SAP Datasphere]] and Business Data Cloud. The CIO hears "everything old is deprecated" in a vendor meeting and asks the architect two questions: do we have to migrate everything now, and what are these four new names — BW Bridge, model transfer, Premium Outbound, PCE data product generator?',
+    predict: 'What is the honest answer to "do we have to migrate everything to Datasphere now?"',
+    choices: [
+      { id: 'no', label: 'No — BW/4HANA remains supported; move what, when and why, with transition vocabulary', hint: 'Hold that thought. The four capabilities are the vocabulary for coexistence and gradual movement.' },
+      { id: 'yes', label: 'Yes — the new stack replaces everything, migrate now', hint: 'Hold that thought. A bulk "migrate everything" programme is re-platforming in disguise.' },
+      { id: 'bridge', label: 'Run permanently on the BW Bridge', hint: 'Hold that thought. A permanent bridge becomes technical debt with two ways to do the same thing.' }
+    ],
+    hint: 'These four capabilities answer one question: what happens to the BW investment we already have?'
+  },
+  puzzle: {
+    mode: 'choice',
+    title: 'Puzzle: which capability for which situation?',
+    instruction: 'Tap one answer per situation. Wrong answers explain why.',
+    decisions: [
+      {
+        id: 'bridge', question: 'A BW model must keep serving consumers while it is re-platformed. Which capability?',
+        options: [
+          { id: 'bwb', label: 'BW Bridge', correct: true, why: 'A coexistence mechanism for the transition period — reach BW content from the new stack without a big-bang cutover.' },
+          { id: 'transfer', label: 'Model transfer immediately', hint: 'Transfer is per-model with a trigger; a model that must keep serving during re-platforming needs the bridge first.' },
+          { id: 'outbound', label: 'Premium Outbound connection', hint: 'Outbound describes how data arrives (push vs pull) — it is not a migration/coexistence tool.' }
+        ],
+        reveal: 'Right — the [[BW Bridge]] is a temporary footbridge over a construction site. Not the finished building.'
+      },
+      {
+        id: 'pce', question: 'An established BW-on-HANA PCE landscape\'s content should become governed BDC data products without rebuilding by hand.',
+        options: [
+          { id: 'gen', label: 'PCE data product generator', correct: true, why: 'It packages existing BW-on-HANA PCE content as BDC data products — protecting the investment while moving toward the target.' },
+          { id: 'bwb', label: 'BW Bridge', hint: 'The bridge keeps content reachable during transition; publishing it AS data products is the generator\'s job.' },
+          { id: 'transfer', label: 'Model transfer', hint: 'Transfer moves a model\'s semantics over; the generator packs existing content into BDC data products.' }
+        ],
+        reveal: 'Right — the export crate: a generator/packager, not a modelling tool.'
+      },
+      {
+        id: 'outbound', question: 'Pull is impractical and the source must initiate delivery via a supported route. Which capability — and what is it NOT?',
+        options: [
+          { id: 'po', label: 'Premium Outbound connection — and not a delta mechanism', correct: true, why: 'It answers the direction axis (push vs pull); change capture (CDC/ODQ) is the orthogonal mechanism axis.' },
+          { id: 'cdc', label: 'A CDC mechanism', hint: 'Direction and change-capture are orthogonal — Premium Outbound answers AXIS 1, not AXIS 2.' },
+          { id: 'ftp', label: 'A hand-rolled FTP push pipeline', hint: 'Premium Outbound is the governed alternative to building your own push pipeline.' }
+        ],
+        reveal: 'Right — the source ships on a supported carrier route instead of you going to collect.'
+      }
+    ],
+    success: 'The BW-investment conversation now has its vocabulary: bridge for transition, transfer with triggers, generator for PCE packaging, outbound for direction.'
+  },
+  explanation: {
+    analogy: {
+      title: 'the renovation bridge, the movers, and the export crate',
+      text: 'This lesson is four concept-only pieces of vocabulary for an organisation with an existing BW investment moving toward [[SAP Datasphere]]/BDC. The [[BW Bridge]] is a temporary footbridge over a construction site, so people can still cross while the building is being rebuilt — it is not the finished building. [[BW/4HANA model transfer]] is the movers who carry your furniture into the new place, one box at a time, when you decide to move it. The [[Premium Outbound connection]] is the source shipping goods to you on a supported carrier route, instead of you going to collect them. The [[PCE data product generator]] is an export crate that packs your existing BW holdings so they can be shipped and consumed as BDC data products.',
+      breaksDown: 'You will not click through these in a trial tenant, and you should not pretend to have. But an architect is regularly asked "we have a big BW investment — what happens to it?" Naming these correctly, and knowing they are transition/packaging tools rather than endpoints, is exactly what separates a senior answer from a vague one.'
+    },
+    why: 'Every one of these exists to answer one question: "what happens to the BW investment we already have?" The honest answer is coexistence and gradual movement — not deletion, and not a big-bang migration. These four capabilities are the vocabulary for that conversation.',
+    how: 'Use each capability in its lane. The [[BW Bridge]] keeps BW content reachable from the new stack during transition — a coexistence mechanism, not an endpoint. [[BW/4HANA model transfer]] moves a model\'s semantics when a real trigger appears (new consumer, consolidation, deprecation pressure), per model, with cutover and rollback paths — never as a blanket re-platform. The [[PCE data product generator]] publishes existing BW-on-HANA PCE content as [[Business Data Cloud]] data products — packaging, not modelling. The [[Premium Outbound connection]] flips the arrival direction: the source pushes via a supported route instead of Datasphere pulling — a governed alternative to hand-rolled FTP jobs. Keep two axes apart: direction (pull vs push) and mechanism ([[CDC]]/ODQ change capture) are orthogonal; Premium Outbound answers direction only.',
+    sapTerms: [
+      'None of the four is "deprecated" — they are transition and packaging capabilities.',
+      'Adjacent deprecations to keep straight: [[Business Builder]] (build in Data Builder), [[Data Intelligence]] (end of maintenance); [[BW/4HANA]] remains supported.',
+      'Rule: no new builds in a deprecated path; existing builds get a migration plan tied to a real trigger, not to an announcement.',
+      'Direction ≠ mechanism: Premium Outbound answers push-vs-pull; CDC/ODQ answer change capture.'
+    ],
+    alasqlNote: 'Concept-only lesson: no sandbox, no tenant clicks. Capability descriptions follow your OneNote notes and are Unverified against current SAP documentation.'
+  },
+  visuals,
+  practice: {
+    title: 'Work ticket: defend the migration answer out loud',
+    complaint: 'ClearSpring\'s CIO forwards a vendor slide claiming "everything old is deprecated — migrate to Datasphere now" and asks the architect to respond before Monday\'s steering meeting.',
+    data: 'No SQL and no tenant clicks — the data is four capabilities and one question. This is a recall exercise: there is nothing to click in a trial tenant, and you should not pretend to have.',
+    task: 'Close the concept cards in "Name it", then for each of the four capabilities say aloud (1) what it is, (2) when it is relevant, and (3) the gotcha. Then answer the CIO: does ClearSpring have to migrate everything now?',
+    hint: 'Cover the right column of the self-check table and recall: BW Bridge (transition, not an endpoint), model transfer (trigger, not bulk), Premium Outbound (direction, not a delta mechanism), PCE generator (packager, not a modelling tool).',
+    answer: 'No — BW/4HANA remains supported; nothing is forced to move today. Keep BW serving current consumers; use the BW Bridge where content must stay reachable during transition; transfer specific models when a real trigger appears; use the PCE generator to publish existing BW-on-HANA content as BDC data products. Premium Outbound is an alternative arrival path — direction, not a migration tool. And correct the slide precisely: Business Builder and Data Intelligence are the deprecations; none of the four capabilities is.',
+    impact: 'The steering meeting gets an honest plan instead of a fear-based one: move what, when and why — with rollback paths — rather than a re-platforming project in disguise. (Product lifecycles move; confirm current status against SAP\'s roadmap before committing dates.)',
+  },
+  failureScenario: {
+    title: 'The permanent bridge — and the bulk-migration programme',
+    setup: 'ClearSpring\'s team adopts the [[BW Bridge]] as "how we will run going forward" and, inspired by a vendor slide, launches a bulk "migrate everything to [[SAP Datasphere]] now" programme.',
+    breakAction: 'The bridge becomes permanent architecture with two ways to do the same thing; meanwhile model transfers happen without triggers, without cutover/rollback plans, and consumers discover half-migrated semantics mid-quarter.',
+    consequence: 'Technical debt from the permanent bridge, a re-platforming project in disguise, stranded BW investment and missed triggers — while the genuinely deprecated paths ([[Business Builder]], [[Data Intelligence]]) were never the emergency the slide claimed.',
+    fix: 'Bridge for transition only; transfer per model tied to a real trigger with rollback paths; generator for PCE packaging; outbound for direction. No new builds in deprecated paths; existing builds get migration plans tied to triggers, not announcements. Confirm lifecycle dates against SAP\'s official roadmap rather than guessing.'
+  },
+  assessment: {
+    scenario: 'At the steering meeting, a director says: "The vendor said everything old is deprecated. We should cancel the BW Bridge project and migrate all BW/4HANA models to [[SAP Datasphere]] this year."',
+    questions: [
+      {
+        id: 'q1', q: 'What is the accurate correction?',
+        options: [
+          { id: 'a', label: 'The vendor is right — BW/4HANA is deprecated and everything must move this year' },
+          { id: 'b', label: 'BW/4HANA remains supported; the genuine deprecations are Business Builder and Data Intelligence — the bridge, transfer, outbound and generator are transition/packaging capabilities, none deprecated' },
+          { id: 'c', label: 'The BW Bridge is itself deprecated, which is why it should be cancelled' }
+        ],
+        correct: 'b',
+        why: 'Correct precisely and separate categories: deprecation has a direction and a timeline, not a same-day shutdown. The four capabilities are not deprecations.'
+      },
+      {
+        id: 'q2', q: 'What replaces "migrate everything" as the plan?',
+        options: [
+          { id: 'a', label: 'A bulk programme with a hard deadline set by the vendor announcement' },
+          { id: 'b', label: 'Move what, when and why: bridge for transition coexistence, per-model transfers tied to real triggers with rollback paths, PCE generator for packaging — dates confirmed against SAP\'s roadmap' },
+          { id: 'c', label: 'Cancel all migration work until every product is deprecated' }
+        ],
+        correct: 'b',
+        why: 'It reframes "migrate or not" into "move what, when, and why" — the architect\'s answer, without selling fear or stalling real triggers.'
+      }
+    ],
+    modelAnswer: 'No big-bang migration. BW/4HANA stays supported; use the [[BW Bridge]] for transition coexistence, [[BW/4HANA model transfer]] per model with triggers and rollback, the [[PCE data product generator]] for publishing existing PCE content as BDC data products, and [[Premium Outbound connection]] only as an alternative arrival direction. Name the real deprecations ([[Business Builder]], [[Data Intelligence]]) precisely and confirm lifecycle dates against SAP\'s roadmap.',
+    rubric: [
+      'I can say the four capabilities and the one question they answer.',
+      'I can position the bridge as transition, not endpoint.',
+      'I separate direction from mechanism and packaging from modelling.',
+      'I answer "migrate everything?" with move-what-when-why and correct deprecation claims precisely.'
+    ]
+  },
+  reference: { cheat, interview },
+  sources: [
+    { label: 'BW Bridge, model transfer, Premium Outbound and PCE data product generator descriptions, plus deprecation directions — from your OneNote notes; concept-only, offline build, not re-checked against current SAP documentation.', status: 'Unverified' }
+  ],
+  lastVerified: ''
 }
