@@ -18,6 +18,7 @@ const glossary = [
   { term: 'HDI Connectivity', def: 'HANA Deployment Infrastructure connectivity — in-database access from HDI containers to external sources, keeping compute close to the data.' },
   { term: 'HANA', def: 'SAP\'s in-memory database. SLT replicates SAP tables into it; [[HDI Connectivity]] keeps compute inside it.' },
   { term: 'CDC', def: 'Change Data Capture — recording inserts, updates and deletes as they happen. SLT is a purpose-built real-time CDC engine for SAP→HANA.' },
+  { term: 'Replication Flow', def: 'The Datasphere object that keeps a target in sync with deltas — where you meet SLT-style [[CDC]] effects in Datasphere (Lesson 2.3).' },
   { term: 'SAP S/4HANA', def: 'SAP\'s enterprise business system — ClearSpring\'s operational core on HANA, and the source SLT-style replication starts from.' },
   { term: 'SAP Datasphere', def: 'SAP\'s cloud data service. You rarely configure SLT/BODS by hand in it, but you meet their effects: replication flows deliver SLT-style CDC, and the [[DP Agent]] runs [[SDI]] for non-SAP sources.' }
 ]
