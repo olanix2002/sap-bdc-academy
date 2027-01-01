@@ -145,6 +145,9 @@ const ticket3 = (
 /* ------------------------------------------------------------------ */
 const concept = (
  <>
+ <Callout kind="note" title="Plain language first">
+ Three production tickets land on the same Monday: a SAC story that shows nothing, a revenue number that is mysteriously inflated, and a hierarchy that stops rolling up. None of them is "bad data" in the naive sense — each is a modeling or security configuration bug wearing a data costume. This lesson triages all three the same way: suspect the <em>relationships and configuration</em> first (the join, the DAC filter, the hierarchy node), verify with evidence, and fix the model — not the numbers. One of the three comes with a live lab you can click through.
+ </Callout>
  <Analogy title="three support calls on one Monday">
  <p>
  Production modeling bugs arrive in clusters, and the fast ones share a shape: a correct-looking object, a silent

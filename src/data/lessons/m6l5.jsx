@@ -6,6 +6,9 @@ import { Analogy, Callout, Section, Term, Mermaid, CompareTable, Code } from '..
 
 const concept = (
  <>
+ <Callout kind="note" title="Plain language first">
+ This capstone connects the two halves of the course: the governed data foundation (Modules 1–5) and the AI/ML engine (Module 4.5–4.6) into one forecasting project. Business question: predict demand and let planners act on it — without anyone emailing a CSV. You design the full loop: SAP Databricks reads published Data Products, builds a PySpark forecast, writes the result back as a governed product, and SAC planning consumes it through Seamless Planning. The lesson also gives you the ROI story — because a blueprint nobody can justify to finance does not get built.
+ </Callout>
  <Analogy title="the shared lab, not the courier service">
  <p>
  The old pattern was a courier service: extract data, ship it to the data-science team, they mail a forecast back,

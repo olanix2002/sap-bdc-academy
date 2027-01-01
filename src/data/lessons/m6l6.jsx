@@ -252,6 +252,9 @@ function ScenarioCard({ s }) {
 /* ------------------------------------------------------------------ */
 const concept = (
  <>
+ <Callout kind="note" title="Plain language first">
+ The final lesson is interview practice, not new technology. A consulting interview gives you a vague business scenario — "our orders are spread across three systems and reporting takes weeks" — and watches how you structure your thinking under pressure. This lesson hands you the scaffold that turns any such scenario into a complete senior answer: seven steps, in order, from business requirement to business outcome. Then you drill it: ten expandable enterprise scenarios, each with a mini-architecture and the hidden answers that separate a competent response from a senior one.
+ </Callout>
  <Analogy title="the framework is the scaffold, the scenarios are the building">
  <p>
  Interviewers do not test whether you have heard of BDC — they test whether you can structure an answer under

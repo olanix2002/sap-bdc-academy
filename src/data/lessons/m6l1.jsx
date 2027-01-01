@@ -169,6 +169,9 @@ function TriageSim() {
 /* ------------------------------------------------------------------ */
 const concept = (
  <>
+ <Callout kind="note" title="Plain language first">
+ A data pipeline has stalled at 0% and the business wants it fixed <em>now</em>. The tempting move — hit restart and hope — destroys progress and hides the evidence. This lesson is a triage playbook: work through one realistic incident ticket step by step, learn which monitor answers which question, and practice the senior habit of gathering evidence <em>before</em> touching anything. By the end you can explain a stuck flow to a stakeholder without jargon: "here is which station is broken, and here is the proof."
+ </Callout>
  <Analogy title="the stalled delivery truck">
  <p>
  A replication flow stuck at 0% with <Term def="Status shown when the delta queue or buffer has produced nothing consumable yet — the flow waits rather than fails.">DATA_NOT_READY</Term>{' '}

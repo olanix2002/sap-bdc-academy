@@ -10,6 +10,9 @@ import { Analogy, Callout, Section, Term, Mermaid, ClickPath, CompareTable, Code
 
 const concept = (
  <>
+ <Callout kind="note" title="Plain language first">
+ This is the first capstone: build the whole order-to-cash story — S/4HANA sales orders and deliveries flowing into Datasphere, staged Bronze → Silver → Gold, secured with row-level rules, and served to business users in SAC and Power BI. You have met every piece in earlier modules; here you assemble them into one project blueprint, in the order a real implementation runs. The twist: you also rehearse defending it to stakeholders — the blueprint is only useful if you can answer "why this way?" for every station.
+ </Callout>
  <Analogy title="a restaurant, not a food truck">
  <p>
  A food truck serves one dish fast. This project is a full restaurant build: source ingredients (S/4HANA), a supply

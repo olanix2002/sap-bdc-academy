@@ -64,6 +64,9 @@ const scenarios = [
 /* ------------------------------------------------------------------ */
 const concept = (
  <>
+ <Callout kind="note" title="Plain language first">
+ Replication keeps refusing your view with the message "not supported because they do not have a primary key", and nothing else in the error explains what that means or how to fix it. In plain terms: incremental updates need to identify individual records, and a view without a primary key cannot. This playbook explains what the key requirement really is, why the key sometimes "looks fine" but still fails (the ACDOCA-style trap), how to choose between Initial-Only and Initial-and-Delta loads, and then grades you with a fix-matching quiz so the reflex sticks.
+ </Callout>
  <Analogy title="the parcel without a tracking number">
  <p>
  A replication flow applying deltas is a courier network: every change event must say <em>"update parcel #X"</em>. A CDS
