@@ -8,7 +8,7 @@
  */
 
 const glossary = [
- { term: 'Plan-to-Produce', def: 'The full business process from seeing demand for a product to having it made and stored. Also called P2P planning (not to be confused with [[Procure-to-Pay]]).', note: 'Business first: making more water because it is hot.' },
+ { term: 'Plan-to-Produce', def: 'The full business process from seeing demand for a product to having it made and stored. Also called P2P planning (not to be confused with Procure-to-Pay, covered in lesson p2p1).', note: 'Business first: making more water because it is hot.' },
  { term: 'Demand Forecast', def: 'The estimate of how much product customers will want: here, more water and more caps because of a heatwave.', note: 'A forecast is an estimate, not an order.' },
  { term: 'Material Planning', def: 'The step that compares what is needed with what is in stock, and decides what to make or buy to cover the gap. The engine of Plan-to-Produce.' },
  { term: 'Stock Record', def: 'The system\'s claim about how much of a material is on hand. If the stock record is wrong, every plan built on it is wrong.' },
