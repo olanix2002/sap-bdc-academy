@@ -12,11 +12,15 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 
-const dir = fileURLToPath(new URL('../src/data/flow/', import.meta.url))
-const files = readdirSync(dir).filter(f => /\.(jsx|js)$/.test(f)).sort()
+const dirs = [
+  fileURLToPath(new URL('../src/data/flow/', import.meta.url)),
+  fileURLToPath(new URL('../src/data/lessons/', import.meta.url))
+]
 let failures = 0
 
-for (const file of files) {
+for (const dir of dirs) {
+  const files = readdirSync(dir).filter(f => /\.(jsx|js)$/.test(f)).sort()
+  for (const file of files) {
   const src = readFileSync(join(dir, file), 'utf8')
   const defined = new Set(
     [...src.matchAll(/\{\s*term:\s*'((?:[^'\\]|\\.)*)'/g)]
@@ -26,11 +30,12 @@ for (const file of files) {
   const missing = [...used].filter(t => !defined.has(t.toLowerCase()))
   if (missing.length) {
     failures += missing.length
-    console.error(`Glossary check FAILED in src/data/flow/${file}:`)
+    console.error(`Glossary check FAILED in ${dir}/${file}:`)
     for (const t of missing) console.error(`  [[${t}]] has no definition`)
   } else {
-    console.log(`Glossary check OK: src/data/flow/${file} (${used.size} markers, ${defined.size} defined terms)`)
+    console.log(`Glossary check OK: ${dir}/${file} (${used.size} markers, ${defined.size} defined terms)`)
   }
+}
 }
 
 if (failures) {

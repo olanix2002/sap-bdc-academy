@@ -24,18 +24,19 @@
  * labStates, quizScores, lastLesson.
  */
 import { useState } from 'react'
-import { BookOpen, Puzzle, Unplug, CheckCircle2, Circle, ChevronLeft, ChevronRight, ChevronDown, Clock, Layers, AlertTriangle, Info, Sparkles, Library } from 'lucide-react'
+import { BookOpen, Puzzle, Unplug, CheckCircle2, Circle, ChevronLeft, ChevronRight, ChevronDown, Clock, Layers, AlertTriangle, Info, Sparkles, Library, FlaskConical } from 'lucide-react'
 import { useProgress } from '../lib/progress.js'
 import { Curriculum } from '../data/curriculum.js'
 import { GlossaryProvider, G, RichText, PlainText, stripMarkers } from './Glossary.jsx'
 import FlowPuzzle from './FlowPuzzle.jsx'
 
 const SECTIONS = [
-  { key: 'problem', label: '1. Problem', icon: AlertTriangle },
-  { key: 'puzzle', label: '2. Puzzle', icon: Puzzle },
-  { key: 'name', label: '3. Name it', icon: BookOpen },
-  { key: 'break', label: '4. Break it', icon: Unplug },
-  { key: 'prove', label: '5. Prove it', icon: CheckCircle2 },
+  { key: 'problem', label: 'Problem', icon: AlertTriangle },
+  { key: 'puzzle', label: 'Puzzle', icon: Puzzle },
+  { key: 'name', label: 'Name it', icon: BookOpen },
+  { key: 'practice', label: 'Practice', icon: FlaskConical },
+  { key: 'break', label: 'Break it', icon: Unplug },
+  { key: 'prove', label: 'Prove it', icon: CheckCircle2 },
   { key: 'reference', label: 'Reference', icon: Library }
 ]
 
@@ -50,6 +51,8 @@ export default function FlowLesson({ lesson, onNavigate }) {
   const ref = lesson.reference || {}
   const hasRef = Boolean(ref.visuals || ref.lab || ref.cheat || ref.interview?.length)
   const nav = SECTIONS.filter(s => s.key !== 'reference' || hasRef)
+    .filter(s => s.key !== 'practice' || Boolean(lesson.practice))
+  const numberedNav = (() => { let n = 0; return nav.map(s => s.key === 'reference' ? s : { ...s, label: `${++n}. ${s.label}` }) })()
 
   function next() {
     complete(lesson.id)
@@ -80,7 +83,7 @@ export default function FlowLesson({ lesson, onNavigate }) {
 
         <nav className="sticky top-0 z-20 -mx-4 mb-5 border-b border-edge bg-ink/95 px-4 pt-1 backdrop-blur md:-mx-8 md:px-8" aria-label="Lesson flow">
           <div className="flex gap-1 overflow-x-auto">
-            {nav.map(({ key, label, icon: Icon }) => (
+            {numberedNav.map(({ key, label, icon: Icon }) => (
               <button key={key} type="button" onClick={() => setSection(key)} className={`tab whitespace-nowrap ${section === key ? 'tab-active' : ''}`}>
                 <Icon size={15} /> {label}
               </button>
@@ -91,7 +94,8 @@ export default function FlowLesson({ lesson, onNavigate }) {
         <div key={`${lesson.id}-${section}`} className="tab-panel space-y-6">
           {section === 'problem' && <ProblemStep data={lesson.problem} />}
           {section === 'puzzle' && <PuzzleStep puzzle={lesson.puzzle} labId={lesson.id} />}
-          {section === 'name' && <NameStep data={lesson.explanation} />}
+          {section === 'name' && <NameStep data={lesson.explanation} visuals={lesson.visuals} />}
+          {section === 'practice' && <PracticeStep data={lesson.practice} />}
           {section === 'break' && <BreakStep data={lesson.failureScenario} lab={lesson.breakLab} />}
           {section === 'prove' && (
             <ProveStep
@@ -153,7 +157,7 @@ function PuzzleStep({ puzzle, labId }) {
   return <FlowPuzzle puzzle={puzzle} labId={labId} />
 }
 
-function NameStep({ data }) {
+function NameStep({ data, visuals }) {
   if (!data) return null
   return (
     <section className="space-y-5">
@@ -201,6 +205,41 @@ function NameStep({ data }) {
       {data.alasqlNote && (
         <div className="callout-gotcha"><b className="text-bad">Simulation boundary.</b> <p className="mt-1 text-sm">{data.alasqlNote}</p></div>
       )}
+      {visuals && <div className="space-y-5">{visuals}</div>}
+    </section>
+  )
+}
+
+function PracticeStep({ data }) {
+  if (!data) return null
+  return (
+    <section className="space-y-4">
+      <h2 className="text-xl font-bold text-white">Practice — a ClearSpring work ticket</h2>
+      <div className="card space-y-3 p-4">
+        <p className="text-sm font-semibold text-white"><PlainText text={data.title} /></p>
+        <p className="text-sm leading-relaxed text-slate-300"><b className="text-slate-400">Complaint: </b><RichText text={data.complaint} /></p>
+        <p className="text-sm leading-relaxed text-slate-300"><b className="text-slate-400">Data: </b><RichText text={data.data} /></p>
+        <p className="text-sm leading-relaxed text-slate-300"><b className="text-slate-400">Task: </b><RichText text={data.task} /></p>
+        {data.hint && (
+          <details className="rounded-lg border border-edge bg-ink/50 p-3">
+            <summary className="cursor-pointer text-xs font-semibold text-brand">Hint</summary>
+            <p className="mt-2 text-xs leading-relaxed text-slate-300"><RichText text={data.hint} /></p>
+          </details>
+        )}
+        {data.lab && (
+          <div className="pt-1">
+            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-accent">Simulation — not real SAP Datasphere</p>
+            {data.lab}
+          </div>
+        )}
+        {data.answer && (
+          <details className="rounded-lg border border-edge bg-ink/50 p-3">
+            <summary className="cursor-pointer text-xs font-semibold text-good">Answer check</summary>
+            <p className="mt-2 text-xs leading-relaxed text-slate-300"><RichText text={data.answer} /></p>
+          </details>
+        )}
+        <p className="text-sm leading-relaxed text-slate-200"><b className="text-good">Business impact: </b><RichText text={data.impact} /></p>
+      </div>
     </section>
   )
 }
@@ -345,6 +384,7 @@ function ReferencePanel({ data, lessonId }) {
                   {isOpen && (
                     <div className="border-t border-edge bg-ink/40 px-4 py-3 text-sm leading-relaxed text-slate-300">
                       {Array.isArray(it.a) ? <ul className="list-disc space-y-1 pl-5">{it.a.map((p, j) => <li key={j} dangerouslySetInnerHTML={{ __html: stripMarkers(p) }} />)}</ul> : <p dangerouslySetInnerHTML={{ __html: stripMarkers(it.a) }} />}
+                      {it.followup && <p className="mt-2 text-xs text-accent"><RichText text={it.followup} /></p>}
                       <button type="button" onClick={() => toggleBookmark(qid)} className={`mt-3 !py-1 !text-xs ${bm ? 'btn-accent' : 'btn-ghost'}`}>
                         <Sparkles size={13} /> {bm ? 'Bookmarked' : 'Bookmark for revision'}
                       </button>

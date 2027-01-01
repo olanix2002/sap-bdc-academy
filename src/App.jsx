@@ -29,7 +29,7 @@ export default function App() {
     window.location.hash = '#/' + id
     setRoute(id)
     setSidebarOpen(false)
-    window.scrollTo({ top: 0 })
+    document.querySelector('main')?.scrollTo({ top: 0 })
     if (LESSON_MAP[id]) setLastLesson(id)
   }, [setLastLesson])
 
@@ -39,14 +39,14 @@ export default function App() {
   const breadcrumb = meta ? [meta.module, meta.title] : route === '__sandbox' ? ['SQL Sandbox'] : route === '__bookmarks' ? ['Bookmarks'] : []
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-screen overflow-hidden">
       <Sidebar currentId={route} onNavigate={navigate} open={sidebarOpen} onToggle={setSidebarOpen} />
       {sidebarOpen && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setSidebarOpen(false)} />}
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
         <TopBar onToggleSidebar={() => setSidebarOpen(v => !v)} onOpenQuickRef={() => setQrOpen(true)} breadcrumb={breadcrumb} onNavigate={navigate} />
 
-        <main className="flex-1">
+        <main className="flex-1 overflow-y-auto">
           {route === '__home' && <Home onNavigate={navigate} />}
           {route === '__sandbox' && <div className="mx-auto max-w-6xl px-4 py-8 md:px-8"><GlobalSandbox /></div>}
           {route === '__bookmarks' && <Bookmarks onNavigate={navigate} />}
