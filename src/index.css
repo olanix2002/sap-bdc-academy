@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-ink text-slate-200 antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0B1220; }
+::-webkit-scrollbar-thumb { background: #1F2B45; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3a5e; }
+
+@layer components {
+  .card { @apply rounded-xl border border-edge bg-panel/80 shadow-lg shadow-black/20; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide; }
+  .btn { @apply inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand/60 disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-brand text-ink hover:bg-sky-400; }
+  .btn-ghost { @apply btn border border-edge bg-panel text-slate-200 hover:bg-edge/60; }
+  .btn-accent { @apply btn bg-accent text-ink hover:opacity-90; }
+  .tab { @apply relative flex items-center gap-2 rounded-t-lg border-b-2 border-transparent px-3.5 py-2.5 text-sm font-medium text-slate-400 hover:text-slate-200; }
+  .tab-active { @apply border-brand text-white; }
+  .mono { @apply font-mono; }
+  .kbd { @apply rounded border border-edge bg-ink px-1.5 py-0.5 text-[11px] font-semibold text-slate-300; }
+  .callout-gotcha { @apply rounded-r-lg border-l-4 border-bad bg-bad/10 px-4 py-3; }
+  .callout-tip { @apply rounded-r-lg border-l-4 border-good bg-good/10 px-4 py-3; }
+  .callout-note { @apply rounded-r-lg border-l-4 border-brand bg-brand/10 px-4 py-3; }
+  .callout-deprecation { @apply rounded-r-lg border-l-4 border-accent bg-accent/10 px-4 py-3; }
+  table.data { @apply w-full text-left text-sm; }
+  table.data th { @apply sticky top-0 bg-ink/95 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-edge; }
+  table.data td { @apply px-3 py-1.5 border-b border-edge/50 whitespace-nowrap; }
+  table.data tr:hover td { @apply bg-brand/5; }
+}
+
+/* Mermaid container */
+.mermaid-wrap { @apply overflow-x-auto rounded-lg bg-white/95 p-4; }
+.mermaid-wrap svg { @apply mx-auto; }
+.mermaid-wrap .node rect, .mermaid-wrap .node polygon { rx: 8px; }
+
+/* Diagram step highlight */
+.node-hot { filter: drop-shadow(0 0 6px rgba(240,171,0,.9)); }
+
+/* Scroll fade for long tab panels */
+.tab-panel { @apply p-6 md:p-8; }
+
+/* Progress shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.progress-shimmer {
+  background-image: linear-gradient(90deg, #4FA8FF 0%, #7cc4ff 40%, #4FA8FF 80%);
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* Code block */
+pre.code { @apply overflow-x-auto rounded-lg border border-edge bg-[#070C17] p-4 text-[13px] leading-relaxed; }
+pre.code code { @apply font-mono text-slate-200; }
+pre.code .kw { @apply text-sky-400 font-semibold; }
+pre.code .str { @apply text-emerald-300; }
+pre.code .cm { @apply text-slate-500 italic; }
+pre.code .fn { @apply text-amber-300; }
+
+/* Drag sim */
+.drag-ghost { @apply opacity-40; }
+.drop-live { @apply ring-2 ring-accent ring-offset-2 ring-offset-panel; }
