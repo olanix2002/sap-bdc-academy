@@ -12,7 +12,8 @@ import { Callout, Section, Mermaid, ClickPath, DsShell, CompareTable, Code } fro
 const glossary = [
   { term: 'SAP S/4HANA', def: 'SAP\'s enterprise business system — ClearSpring\'s operational core. Reached through [[Cloud Connector]] with a [[Communication User]].' },
   { term: 'Cloud Connector', def: 'The outbound TLS tunnel for ABAP/HTTP/RFC traffic. On-premise [[Replication Flow]]s and [[Data Flow]]s use it; SQL Server remote tables do NOT.' },
-  { term: 'DP Agent', def: 'SAP Data Provisioning Agent — runs [[SDI]] adapters for non-SAP remote tables (SQL Server, Oracle). On-premise Replication Flows and Data Flows use [[Cloud Connector]], not DP Agent.' },
+  { term: 'SQL Server', def: 'Microsoft\'s relational database — ClearSpring\'s on-prem orders mirror. Its remote tables go through the [[DP Agent]]\'s [[SDI]] adapter; on-premise flows use [[Cloud Connector]].' },
+  { term: 'DP Agent', def: 'SAP Data Provisioning Agent — runs [[SDI]] adapters for non-SAP remote tables ([[SQL Server]], Oracle). On-premise Replication Flows and Data Flows use [[Cloud Connector]], not DP Agent.' },
   { term: 'SDI', def: 'Smart Data Integration — the adapter engine family behind the [[DP Agent]] that reads non-SAP databases and streams them into Datasphere.' },
   { term: 'Communication User', def: 'A dedicated, least-privilege S/4 identity for integrations — not a person\'s dialog user. It keeps working when employees change roles, and its authorizations govern exactly which tables the connection can read. (Unverified against current SAP docs.)' },
   { term: 'HANA Cloud', def: 'SAP\'s cloud database. In the same BTP region it needs no agent — connect direct, often with [[HDI]].' },
