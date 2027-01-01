@@ -30,6 +30,8 @@ const glossary = [
   { term: 'Cloud Connector', def: 'The outbound tunnel for ABAP/HTTP/RFC traffic — carries on-premise Replication Flows and Data Flows.' },
   { term: 'DP Agent', def: 'SAP Data Provisioning Agent — runs SDI adapters for non-SAP remote tables such as SQL Server.' },
   { term: 'SAP S/4HANA', def: 'SAP\'s enterprise business system — the ABAP source in this lesson, where [[CDC]] capture is watched with DHCDCMON.' },
+  { term: 'SAP Datasphere', def: 'SAP\'s cloud data service where the replicated target tables and dashboards\' source models live.' },
+  { term: 'Data Flow', def: 'The Datasphere object for transformation-oriented ETL: join, filter, aggregate, reshape. Not the [[CDC]] successor — that is the [[Replication Flow]] job.' },
   { term: 'AlaSQL', def: 'The pure-JavaScript database used by the sandbox below. It is a simulation and differs from SAP HANA SQL.' }
 ]
 
